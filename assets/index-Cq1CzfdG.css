@@ -90,3 +90,5 @@ h1{line-height:1.18}
 @media(max-width:420px){
   .brand-name{font-size:1.52rem;letter-spacing:.11em}
 }
+
+.footer-brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;line-height:1.1;color:var(--ink,#1a1917)}
