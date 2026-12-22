@@ -92,3 +92,16 @@ h1{line-height:1.18}
 }
 
 .footer-brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;line-height:1.1;color:var(--ink,#1a1917)}
+
+/* v7 (2026-12-22): FR · EN · DE · IT language links */
+a.lang-btn{display:inline-block;text-decoration:none;line-height:1.4;-webkit-tap-highlight-color:transparent}
+.lang-toggle{white-space:nowrap;flex-wrap:nowrap;flex-shrink:0}
+@media(max-width:860px){
+  .lang-toggle{gap:.3rem;font-size:.78rem;letter-spacing:.05em}
+}
+@media(max-width:420px){
+  .lang-toggle{gap:.24rem;font-size:.74rem;letter-spacing:.04em}
+}
+@media(max-width:359px){
+  .lang-toggle{gap:.18rem;font-size:.7rem;letter-spacing:.02em}
+}

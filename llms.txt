@@ -1,6 +1,14 @@
 # Studio LS
 
-> Studio LS est un studio basé en Suisse spécialisé dans les films et animations 3D explicatifs courts et réalistes pour les musées, institutions culturelles, centres de sciences, horlogerie, ingénierie et entreprises B2B en Suisse et en Europe.
+> Studio LS est un studio basé en Suisse spécialisé dans les films et animations 3D explicatifs courts et réalistes pour les musées, institutions culturelles, centres de sciences, horlogerie, ingénierie et entreprises B2B en Suisse et en Europe. Site disponible en français, anglais, allemand et italien.
+
+## Languages / Langues
+- Français : https://studiols.ch/
+- English: https://studiols.ch/en/
+- Deutsch: https://studiols.ch/de/
+- Italiano: https://studiols.ch/it/
+
+Studio LS serves museums, cultural institutions and B2B teams across Switzerland (French-, German- and Italian-speaking regions) and Europe. Direct exchanges with the studio take place in French or English; the 3D videos themselves are delivered in French, English, German, Italian, or any other language requested.
 
 ## Services
 - Films explicatifs 3D réalistes (format court 30–60 s pour réseaux sociaux, écrans d'exposition sur site, sites web et médiation scientifique).
@@ -17,7 +25,7 @@
 - [Tour de Pise (35 s)](https://studiols.ch/__cursor/assets/pisa-showcase.mp4) : Comment les ingénieurs ont stabilisé la tour de Pise.
 
 ## Contact
-- Site web : https://studiols.ch/
+- Site web : https://studiols.ch/ (FR) · https://studiols.ch/en/ (EN) · https://studiols.ch/de/ (DE) · https://studiols.ch/it/ (IT)
 - E-mail : contact@studiols.ch
 - Localisation : Suisse (échanges directs en français ou en anglais ; vidéos livrées dans toutes les langues).
 - X : https://x.com/studiols3d

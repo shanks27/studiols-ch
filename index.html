@@ -10,10 +10,17 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://studiols.ch/" />
+    <link rel="alternate" hreflang="fr" href="https://studiols.ch/" />
+    <link rel="alternate" hreflang="en" href="https://studiols.ch/en/" />
+    <link rel="alternate" hreflang="de" href="https://studiols.ch/de/" />
+    <link rel="alternate" hreflang="it" href="https://studiols.ch/it/" />
+    <link rel="alternate" hreflang="x-default" href="https://studiols.ch/" />
     <meta property="og:url" content="https://studiols.ch/" />
     <meta property="og:site_name" content="Studio LS" />
     <meta property="og:locale" content="fr_CH" />
     <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_CH" />
+    <meta property="og:locale:alternate" content="it_CH" />
     <meta property="og:title" content="Studio LS — Films explicatifs 3D pour musées, science &amp; B2B" />
     <meta
       property="og:description"
@@ -33,126 +40,149 @@
     <meta name="twitter:image" content="https://studiols.ch/og.jpg" />
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://studiols.ch/#organization",
-      "name": "Studio LS",
-      "url": "https://studiols.ch/",
-      "email": "contact@studiols.ch",
-      "image": "https://studiols.ch/og.jpg",
-      "description": "Studio basé en Suisse spécialisé dans les films et animations 3D explicatifs réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "CH"
-      },
-      "areaServed": [
+      "@context": "https://schema.org",
+      "@graph": [
         {
-          "@type": "Country",
-          "name": "Switzerland"
+          "@type": "ProfessionalService",
+          "@id": "https://studiols.ch/#organization",
+          "name": "Studio LS",
+          "url": "https://studiols.ch/",
+          "email": "contact@studiols.ch",
+          "image": "https://studiols.ch/og.jpg",
+          "description": "Studio basé en Suisse spécialisé dans les films et animations 3D explicatifs réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "CH"
+          },
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "Switzerland"
+            },
+            {
+              "@type": "Place",
+              "name": "Europe"
+            }
+          ],
+          "serviceType": [
+            "Films explicatifs 3D",
+            "Animation 3D pour musées et institutions culturelles",
+            "Vidéos explicatives 3D ingénierie, science et horlogerie",
+            "Production vidéo 3D B2B multilingue"
+          ],
+          "knowsLanguage": [
+            "fr",
+            "en"
+          ],
+          "sameAs": [
+            "https://x.com/studiols3d"
+          ]
         },
         {
-          "@type": "Place",
-          "name": "Europe"
-        }
-      ],
-      "serviceType": [
-        "Films explicatifs 3D",
-        "Animation 3D pour musées et institutions culturelles",
-        "Vidéos explicatives 3D ingénierie, science et horlogerie",
-        "Production vidéo 3D B2B multilingue"
-      ],
-      "knowsLanguage": [
-        "fr",
-        "en"
-      ],
-      "sameAs": [
-        "https://x.com/studiols3d"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://studiols.ch/#website",
-      "url": "https://studiols.ch/",
-      "name": "Studio LS",
-      "inLanguage": [
-        "fr",
-        "en"
-      ],
-      "publisher": {
-        "@id": "https://studiols.ch/#organization"
-      }
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://studiols.ch/#showcase",
-      "name": "Exemples de films explicatifs 3D — Studio LS",
-      "itemListElement": [
-        {
-          "@type": "VideoObject",
-          "position": 1,
-          "name": "Pont en mer — Comment construire un pont en pleine mer",
-          "description": "Film explicatif 3D réaliste montrant comment les ingénieurs bâtissent les fondations d’un pont en mer.",
-          "thumbnailUrl": "https://studiols.ch/sea-bridge-poster.jpg",
-          "contentUrl": "https://studiols.ch/sea-bridge-showcase.mp4",
-          "duration": "PT39S",
-          "uploadDate": "2026-12-22"
+          "@type": "WebSite",
+          "@id": "https://studiols.ch/#website",
+          "url": "https://studiols.ch/",
+          "name": "Studio LS",
+          "inLanguage": [
+            "fr",
+            "en",
+            "de",
+            "it"
+          ],
+          "publisher": {
+            "@id": "https://studiols.ch/#organization"
+          }
         },
         {
-          "@type": "VideoObject",
-          "position": 2,
-          "name": "Tunnel du Gothard — Creuser 57 km sous les Alpes",
-          "description": "Film explicatif 3D réaliste sur le percement du tunnel de base du Saint-Gothard sous les Alpes suisses.",
-          "thumbnailUrl": "https://studiols.ch/gotthard-poster.jpg",
-          "contentUrl": "https://studiols.ch/gotthard-showcase.mp4",
-          "duration": "PT34S",
-          "uploadDate": "2026-12-22"
+          "@type": "WebPage",
+          "@id": "https://studiols.ch/#webpage",
+          "url": "https://studiols.ch/",
+          "name": "Studio LS — Films explicatifs 3D pour musées, science & B2B (Suisse)",
+          "description": "Studio LS réalise des films et animations 3D courts et réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe. Vidéos livrées dans toutes les langues. contact@studiols.ch",
+          "inLanguage": "fr",
+          "isPartOf": {
+            "@id": "https://studiols.ch/#website"
+          },
+          "about": {
+            "@id": "https://studiols.ch/#organization"
+          }
         },
         {
-          "@type": "VideoObject",
-          "position": 3,
-          "name": "Phare en mer — Construire un phare face aux vagues",
-          "description": "Film explicatif 3D réaliste sur l’assemblage de blocs de granit imbriqués pour un phare en pleine mer.",
-          "thumbnailUrl": "https://studiols.ch/lighthouse-poster.jpg",
-          "contentUrl": "https://studiols.ch/lighthouse-showcase.mp4",
-          "duration": "PT35S",
-          "uploadDate": "2026-12-22"
-        },
-        {
-          "@type": "VideoObject",
-          "position": 4,
-          "name": "Montre mécanique — Fonctionnement sans pile",
-          "description": "Film explicatif 3D réaliste révélant le ressort, le rouage et l’échappement d’une montre mécanique suisse.",
-          "thumbnailUrl": "https://studiols.ch/watch-poster.jpg",
-          "contentUrl": "https://studiols.ch/watch-showcase.mp4",
-          "duration": "PT35S",
-          "uploadDate": "2026-12-22"
-        },
-        {
-          "@type": "VideoObject",
-          "position": 5,
-          "name": "Train à crémaillère 48 % — Ingénierie alpine suisse",
-          "description": "Film explicatif 3D réaliste sur la double crémaillère permettant à un train de gravir une pente de 48 %.",
-          "thumbnailUrl": "https://studiols.ch/rack-railway-poster.jpg",
-          "contentUrl": "https://studiols.ch/rack-railway-showcase.mp4",
-          "duration": "PT35S",
-          "uploadDate": "2026-12-22"
-        },
-        {
-          "@type": "VideoObject",
-          "position": 6,
-          "name": "Tour de Pise — Stabilisation d’un monument historique",
-          "description": "Film explicatif 3D réaliste montrant comment les ingénieurs ont stabilisé la tour de Pise par extraction de sol.",
-          "thumbnailUrl": "https://studiols.ch/__cursor/assets/pisa-poster.jpg",
-          "contentUrl": "https://studiols.ch/__cursor/assets/pisa-showcase.mp4",
-          "duration": "PT35S",
-          "uploadDate": "2026-12-22"
+          "@type": "ItemList",
+          "@id": "https://studiols.ch/#showcase",
+          "name": "Exemples de films explicatifs 3D — Studio LS",
+          "inLanguage": "fr",
+          "itemListElement": [
+            {
+              "@type": "VideoObject",
+              "position": 1,
+              "name": "Pont en mer — Comment construire un pont en pleine mer",
+              "description": "Film explicatif 3D réaliste montrant comment les ingénieurs bâtissent les fondations d’un pont en mer.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/sea-bridge-poster.jpg",
+              "contentUrl": "https://studiols.ch/sea-bridge-showcase.mp4",
+              "duration": "PT39S",
+              "uploadDate": "2026-12-22"
+            },
+            {
+              "@type": "VideoObject",
+              "position": 2,
+              "name": "Tunnel du Gothard — Creuser 57 km sous les Alpes",
+              "description": "Film explicatif 3D réaliste sur le percement du tunnel de base du Saint-Gothard sous les Alpes suisses.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/gotthard-poster.jpg",
+              "contentUrl": "https://studiols.ch/gotthard-showcase.mp4",
+              "duration": "PT34S",
+              "uploadDate": "2026-12-22"
+            },
+            {
+              "@type": "VideoObject",
+              "position": 3,
+              "name": "Phare en mer — Construire un phare face aux vagues",
+              "description": "Film explicatif 3D réaliste sur l’assemblage de blocs de granit imbriqués pour un phare en pleine mer.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/lighthouse-poster.jpg",
+              "contentUrl": "https://studiols.ch/lighthouse-showcase.mp4",
+              "duration": "PT35S",
+              "uploadDate": "2026-12-22"
+            },
+            {
+              "@type": "VideoObject",
+              "position": 4,
+              "name": "Montre mécanique — Fonctionnement sans pile",
+              "description": "Film explicatif 3D réaliste révélant le ressort, le rouage et l’échappement d’une montre mécanique suisse.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/watch-poster.jpg",
+              "contentUrl": "https://studiols.ch/watch-showcase.mp4",
+              "duration": "PT35S",
+              "uploadDate": "2026-12-22"
+            },
+            {
+              "@type": "VideoObject",
+              "position": 5,
+              "name": "Train à crémaillère 48 % — Ingénierie alpine suisse",
+              "description": "Film explicatif 3D réaliste sur la double crémaillère permettant à un train de gravir une pente de 48 %.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/rack-railway-poster.jpg",
+              "contentUrl": "https://studiols.ch/rack-railway-showcase.mp4",
+              "duration": "PT35S",
+              "uploadDate": "2026-12-22"
+            },
+            {
+              "@type": "VideoObject",
+              "position": 6,
+              "name": "Tour de Pise — Stabilisation d’un monument historique",
+              "description": "Film explicatif 3D réaliste montrant comment les ingénieurs ont stabilisé la tour de Pise par extraction de sol.",
+              "inLanguage": "fr",
+              "thumbnailUrl": "https://studiols.ch/__cursor/assets/pisa-poster.jpg",
+              "contentUrl": "https://studiols.ch/__cursor/assets/pisa-showcase.mp4",
+              "duration": "PT35S",
+              "uploadDate": "2026-12-22"
+            }
+          ]
         }
       ]
     }
-  ]
-}
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -161,8 +191,8 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-CiWUrYCc.js?v=6"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cq1CzfdG.css?v=6">
+    <script type="module" crossorigin src="/assets/index-CiWUrYCc.js?v=7"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cq1CzfdG.css?v=7">
   </head>
   <body>
     <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
@@ -180,14 +210,14 @@
           <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
 
-        <div class="lang-toggle" role="group" aria-label="Langue / Language">
-          <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">
-            FR
-          </button>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">
-            EN
-          </button>
+        <div class="lang-toggle" role="navigation" aria-label="Langue">
+          <a class="lang-btn is-active" href="/" hreflang="fr" lang="fr" data-lang="fr" aria-current="page">FR</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <a class="lang-btn" href="/en/" hreflang="en" lang="en" data-lang="en">EN</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <a class="lang-btn" href="/de/" hreflang="de" lang="de" data-lang="de">DE</a>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <a class="lang-btn" href="/it/" hreflang="it" lang="it" data-lang="it">IT</a>
         </div>
       </div>
     </header>
@@ -196,35 +226,39 @@
       <section class="hero wrap" id="haut">
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="heroEyebrow">Musées · Science · Ingénierie · B2B</p>
-          <h1 data-i18n="heroTitle">
-            Des films 3D réalistes qui révèlent vos pièces et vos mécanismes.
-          </h1>
+          <h1 data-i18n="heroTitle">Des films 3D réalistes qui révèlent vos pièces et vos mécanismes.</h1>
           <p class="hero-lead">
             <span data-i18n="heroLead1">Pour les musées, la science, l’ingénierie et les équipes B2B.</span>
             <span data-i18n="heroLead2">Un récit visuel clair, validé avec votre équipe.</span>
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact" data-i18n="heroCta">Prendre contact</a>
-            <a class="btn btn-ghost" href="mailto:contact@studiols.ch" data-i18n="heroMail">
-              contact@studiols.ch
-            </a>
+            <a class="btn btn-ghost" href="mailto:contact@studiols.ch" data-i18n="heroMail">contact@studiols.ch</a>
           </div>
         </div>
 
         <figure class="hero-media">
-          <p class="demo-category" id="demo-category">Ingénierie &amp; Construction</p>
+          <p class="demo-category" id="demo-category" hidden>Ingénierie &amp; Construction</p>
           <div
             class="category-switch"
             id="category-switch"
             role="tablist"
-            hidden
-          ></div>
+            aria-label="Catégories de films"
+          >
+            <button type="button" class="category-tab is-active" role="tab" id="category-engineering-construction" data-category="engineering-construction" aria-selected="true" aria-controls="demo-switch">Ingénierie &amp; Construction</button>
+            <button type="button" class="category-tab" role="tab" id="category-horology-transport" data-category="horology-transport" aria-selected="false" aria-controls="demo-switch">Horlogerie &amp; Transports</button>
+            <button type="button" class="category-tab" role="tab" id="category-heritage-history" data-category="heritage-history" aria-selected="false" aria-controls="demo-switch">Patrimoine &amp; Histoire</button>
+          </div>
           <div
             class="demo-switch"
             id="demo-switch"
             role="tablist"
-            aria-label="Exemples de films / Film examples"
-          ></div>
+            aria-label="Exemples de films"
+          >
+            <button type="button" class="demo-tab is-active" role="tab" id="tab-sea-bridge" data-demo="sea-bridge" aria-selected="true" aria-controls="player">Pont en mer (39 s)</button>
+            <button type="button" class="demo-tab" role="tab" id="tab-gotthard" data-demo="gotthard" aria-selected="false" aria-controls="player">Tunnel du Gothard (34 s)</button>
+            <button type="button" class="demo-tab" role="tab" id="tab-lighthouse" data-demo="lighthouse" aria-selected="false" aria-controls="player">Phare en mer (35 s)</button>
+          </div>
           <div class="player" id="player">
             <video
               id="showcase-video"
@@ -248,7 +282,7 @@
               height="1280"
               decoding="async"
             />
-            <button type="button" class="play-overlay" id="play-overlay">
+            <button type="button" class="play-overlay" id="play-overlay" aria-label="Lire la vidéo avec le son">
               <span class="play-disc" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                   <path d="M8.2 5.6v12.8L19 12 8.2 5.6Z" />
@@ -272,23 +306,17 @@
           <article class="card">
             <p class="card-index">01</p>
             <h3 data-i18n="card1Title">Rigueur historique &amp; technique</h3>
-            <p data-i18n="card1Body">
-              Le script et les détails visuels sont validés avec votre équipe avant la livraison finale.
-            </p>
+            <p data-i18n="card1Body">Le script et les détails visuels sont validés avec votre équipe avant la livraison finale.</p>
           </article>
           <article class="card">
             <p class="card-index">02</p>
             <h3 data-i18n="card2Title">Multilingue natif — Toutes les langues de votre choix</h3>
-            <p data-i18n="card2Body">
-              Chaque film peut être livré avec une voix off et des sous-titres natifs dans toutes les langues nécessaires pour vos visiteurs, vos publics internationaux ou vos expositions itinérantes, sans limitation de langue.
-            </p>
+            <p data-i18n="card2Body">Chaque film peut être livré avec une voix off et des sous-titres natifs dans toutes les langues nécessaires pour vos visiteurs, vos publics internationaux ou vos expositions itinérantes, sans limitation de langue.</p>
           </article>
           <article class="card">
             <p class="card-index">03</p>
             <h3 data-i18n="card3Title">Réseaux sociaux &amp; écrans sur site</h3>
-            <p data-i18n="card3Body">
-              Format vertical 9:16 (30–60 s pour Reels, Shorts, TikTok, QR codes) et capsules horizontales 16:9 (1 min 30–2 min 30).
-            </p>
+            <p data-i18n="card3Body">Format vertical 9:16 (30–60 s pour Reels, Shorts, TikTok, QR codes) et capsules horizontales 16:9 (1 min 30–2 min 30).</p>
           </article>
         </div>
       </section>
@@ -303,27 +331,21 @@
             <span class="step-num">1</span>
             <div>
               <h3 data-i18n="step1Title">Choisir une pièce</h3>
-              <p data-i18n="step1Body">
-                Une pièce maîtresse, un mécanisme ou une exposition à venir.
-              </p>
+              <p data-i18n="step1Body">Une pièce maîtresse, un mécanisme ou une exposition à venir.</p>
             </div>
           </li>
           <li>
             <span class="step-num">2</span>
             <div>
               <h3 data-i18n="step2Title">Recevoir un essai 3D</h3>
-              <p data-i18n="step2Body">
-                Une vidéo 3D sur mesure de 30–40 s, offerte, pour évaluer le style avec votre équipe.
-              </p>
+              <p data-i18n="step2Body">Une vidéo 3D sur mesure de 30–40 s, offerte, pour évaluer le style avec votre équipe.</p>
             </div>
           </li>
           <li>
             <span class="step-num">3</span>
             <div>
               <h3 data-i18n="step3Title">Poursuivre seulement si cela convient</h3>
-              <p data-i18n="step3Body">
-                Si le film correspond à vos attentes, nous discutons d’une production mensuelle adaptée à votre calendrier.
-              </p>
+              <p data-i18n="step3Body">Si le film correspond à vos attentes, nous discutons d’une production mensuelle adaptée à votre calendrier.</p>
             </div>
           </li>
         </ol>
@@ -334,24 +356,16 @@
           <div>
             <p class="eyebrow" data-i18n="contactEyebrow">Contact direct</p>
             <h2 data-i18n="contactTitle">Écrire directement, sans formulaire.</h2>
-            <p class="contact-lead" data-i18n="contactLead">
-              Un message suffit pour proposer une pièce, un mécanisme ou une exposition.
-            </p>
+            <p class="contact-lead" data-i18n="contactLead">Un message suffit pour proposer une pièce, un mécanisme ou une exposition.</p>
           </div>
           <div class="contact-card">
             <a class="email-link" href="mailto:contact@studiols.ch" data-email>contact@studiols.ch</a>
             <div class="contact-actions">
-              <a class="btn btn-primary" href="mailto:contact@studiols.ch" data-i18n="contactMail">
-                Ouvrir l’e-mail
-              </a>
-              <button type="button" class="btn btn-ghost" id="copy-email" data-i18n="copyEmail">
-                Copier l’adresse
-              </button>
+              <a class="btn btn-primary" href="mailto:contact@studiols.ch" data-i18n="contactMail">Ouvrir l’e-mail</a>
+              <button type="button" class="btn btn-ghost" id="copy-email" data-i18n="copyEmail">Copier l’adresse</button>
             </div>
             <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-            <p class="contact-note" data-i18n="contactNote">
-              Basé en Suisse · Échanges directs en français ou en anglais · Vidéos livrées dans toutes les langues de votre choix.
-            </p>
+            <p class="contact-note" data-i18n="contactNote">Basé en Suisse · Échanges directs en français ou en anglais · Films 3D livrés en français, anglais, allemand, italien ou dans toute langue de votre choix.</p>
           </div>
         </div>
       </section>
