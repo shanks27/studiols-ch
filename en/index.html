@@ -240,12 +240,12 @@
   .device .cap h3{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.3}
   .device .cap p{margin:8px auto 0;color:var(--grey);font-size:15px;line-height:1.5;max-width:320px;font-weight:500;min-height:68px}
   .phone{width:188px;margin:0 auto;border-radius:36px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);position:relative;background:#000}
-  .phone img{width:100%;aspect-ratio:9/13.2;object-fit:cover;object-position:center 0%}
+  .phone img{width:100%;aspect-ratio:8/11;object-fit:contain;object-position:center;background:#000}
   .phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:980px;background:#1d1d1f}
   .screen{width:100%;border-radius:18px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);background:#000}
-  .screen img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+  .screen img{width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#000}
   .totem{width:188px;margin:0 auto;background:#1d1d1f;border-radius:20px;padding:12px 12px 18px;box-shadow:0 26px 60px rgba(0,0,0,.28)}
-  .totem img{width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:center 6%;border-radius:10px}
+  .totem img{width:100%;aspect-ratio:144/197;object-fit:contain;object-position:center;border-radius:10px;background:#000}
   .totem .qr-card{background:#fff;border-radius:14px;padding:9px;margin:13px auto 0;width:114px}
   .totem .qr-card img{width:100%;height:auto;aspect-ratio:1;border-radius:6px}
   .totem .qr-label{color:#e8e8ed;font-size:13px;font-weight:600;margin-top:12px;line-height:1.45;padding:0 6px}
@@ -268,9 +268,20 @@
   .process-card{background:#161617;border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .process-visual{aspect-ratio:4/3;position:relative;overflow:hidden;background:#0d0d0f}
   .process-visual img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
-  .process-visual.wire img{filter:grayscale(1) sepia(.55) hue-rotate(185deg) saturate(1.5) brightness(.88) contrast(1.08)}
-  .process-visual.wire::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(rgba(216,171,94,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(216,171,94,.16) 1px,transparent 1px);background-size:34px 34px}
+  .process-visual.wire{background:#0c2036}
+  .process-visual.wire img{object-fit:contain;object-position:center}
+  .process-visual.wire::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(rgba(127,178,217,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,217,.13) 1px,transparent 1px);background-size:34px 34px}
+  .model-badge,.model-note,.final-badge{position:absolute;z-index:2;pointer-events:none;color:#fff;font-weight:700;
+    background:rgba(6,24,42,.82);border:1px solid rgba(127,178,217,.65);border-radius:980px;padding:7px 12px;
+    font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;line-height:1.25;white-space:nowrap}
+  .model-badge{top:14px;left:14px;color:#bcd9f2}
+  .model-badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bronze-light);margin-right:8px}
+  .model-note.seg{left:12px;bottom:34%}
+  .model-note.inc{right:12px;bottom:14px}
+  .model-dot{position:absolute;z-index:2;width:14px;height:14px;border-radius:50%;pointer-events:none;
+    border:2px solid #fff;background:var(--bronze-light);box-shadow:0 0 0 5px rgba(216,171,94,.35);transform:translate(-50%,-50%)}
+  .final-badge{left:14px;bottom:14px;background:rgba(0,0,0,.62);border-color:rgba(255,255,255,.5);text-transform:none;letter-spacing:0;font-size:13px}
   .script-visual{padding:30px 30px 0;font-size:15px;line-height:1.65;color:#d6d6da}
   .script-visual .scene{color:var(--bronze-light);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
   .script-visual .vo{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;line-height:1.5;color:#f5f5f7}
@@ -684,7 +695,13 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual wire">
-          <img src="/assets/bridge-model.jpg" alt="Le pont en pleine mer en modèle 3D, sous une grille technique" data-i18n-alt="procAlt1" loading="lazy">
+          <img src="/assets/bridge-model.jpg" alt="Modèle 3D en cours d’assemblage : le pont en pleine mer en entier sur fond blueprint, grue flottante posant un segment du tablier, structure encore incomplète" data-i18n-alt="procAlt1" loading="lazy">
+          <span class="model-badge" data-i18n="procModelBadge">Modèle 3D · en cours</span>
+          <span class="model-dot" style="left:47.6%;top:47%" aria-hidden="true"></span>
+          <span class="model-dot" style="left:45%;top:15%" aria-hidden="true"></span>
+          <span class="model-dot" style="left:71.9%;top:12%" aria-hidden="true"></span>
+          <span class="model-note seg" data-i18n="procModelSeg">Segment en pose</span>
+          <span class="model-note inc" data-i18n="procModelInc">Structure incomplète</span>
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step2N">Étape 2</div>
@@ -696,6 +713,7 @@
       <article class="process-card">
         <div class="process-visual">
           <img src="/assets/bridge-final.jpg" alt="Film final : le pont en pleine mer, une grue flottante pose un segment du tablier" data-i18n-alt="procAlt2" loading="lazy">
+          <span class="final-badge">▶ <span data-i18n="proc3T">Le film final</span> · 9:16 + 16:9</span>
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step3N">Étape 3</div>
@@ -966,7 +984,7 @@ procScene:"Scene 1 · Hook",procVo:"“This bridge was not built on the sea. It 
 procNote:"Script reviewed and validated with your team before production.",
 step1N:"Step 1",step2N:"Step 2",step3N:"Step 3",
 proc1T:"The script",proc1D:"A short, accurate story, written to be understood in under a minute.",
-procAlt1:"The sea bridge as a 3D model under a technical grid",
+procAlt1:"3D model being assembled: the whole sea bridge on a blueprint background, floating crane placing a deck segment, structure still incomplete",procModelBadge:"3D model · in progress",procModelSeg:"Segment being placed",procModelInc:"Structure incomplete",
 proc2T:"The 3D model",proc2D:"Your piece or structure rebuilt in 3D, visual details checked one by one.",
 procAlt2:"Final film: the sea bridge, a floating crane placing a deck segment",
 proc3T:"The final film",proc3D:"Voice-over, subtitles, 9:16 and 16:9 formats — ready for your screens and social channels.",
@@ -1052,7 +1070,7 @@ procScene:"Szene 1 · Einstieg",procVo:"«Diese Brücke wurde nicht auf dem Meer
 procNote:"Skript vor der Produktion mit Ihrem Team geprüft und freigegeben.",
 step1N:"Schritt 1",step2N:"Schritt 2",step3N:"Schritt 3",
 proc1T:"Das Skript",proc1D:"Eine kurze, genaue Erzählung, geschrieben, um in unter einer Minute verstanden zu werden.",
-procAlt1:"Die Meeresbrücke als 3D-Modell unter einem technischen Raster",
+procAlt1:"3D-Modell im Aufbau: die ganze Meeresbrücke auf Blueprint-Hintergrund, Schwimmkran setzt ein Fahrbahnsegment ein, Struktur noch unvollständig",procModelBadge:"3D-Modell · in Arbeit",procModelSeg:"Segment wird gesetzt",procModelInc:"Struktur unvollständig",
 proc2T:"Das 3D-Modell",proc2D:"Ihr Exponat oder Bauwerk in 3D nachgebaut, visuelle Details einzeln geprüft.",
 procAlt2:"Finaler Film: die Meeresbrücke, ein Schwimmkran setzt ein Fahrbahnsegment ein",
 proc3T:"Der finale Film",proc3D:"Voice-over, Untertitel, Formate 9:16 und 16:9 — bereit für Ihre Bildschirme und Kanäle.",
@@ -1138,7 +1156,7 @@ procScene:"Scena 1 · Apertura",procVo:"«Questo ponte non è stato costruito su
 procNote:"Script riletto e validato con il vostro team prima della produzione.",
 step1N:"Passaggio 1",step2N:"Passaggio 2",step3N:"Passaggio 3",
 proc1T:"Lo script",proc1D:"Un racconto breve ed esatto, scritto per essere capito in meno di un minuto.",
-procAlt1:"Il ponte in mare come modello 3D sotto una griglia tecnica",
+procAlt1:"Modello 3D in assemblaggio: il ponte in mare intero su sfondo blueprint, gru galleggiante che posa un segmento dell’impalcato, struttura ancora incompleta",procModelBadge:"Modello 3D · in corso",procModelSeg:"Segmento in posa",procModelInc:"Struttura incompleta",
 proc2T:"Il modello 3D",proc2D:"Il vostro oggetto o la vostra opera ricostruiti in 3D, dettagli visivi verificati uno a uno.",
 procAlt2:"Film finale: il ponte in mare, una gru galleggiante posa un segmento dell’impalcato",
 proc3T:"Il film finale",proc3D:"Voce narrante, sottotitoli, formati 9:16 e 16:9 — pronto per i vostri schermi e canali social.",
