@@ -229,27 +229,29 @@
   .split figure img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 24%}
   .split figcaption{background:#161617;color:#a1a1a6;font-size:14px;line-height:1.5;padding:16px 22px}
 
-  .formats-stage{display:grid;grid-template-columns:230px 1fr 230px;gap:34px;align-items:end;
+  .formats-stage{display:grid;grid-template-columns:240px 1fr 240px;gap:36px;align-items:stretch;
     background:linear-gradient(rgba(29,29,31,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(29,29,31,.045) 1px,transparent 1px),#fff;
-    background-size:44px 44px;border-radius:var(--radius);padding:56px 48px 44px}
-  .device{text-align:center}
-  .device .cap{margin-top:22px}
-  .device .cap .ratio{font-size:30px;font-weight:700;letter-spacing:-.02em}
-  .device .cap h3{margin:2px 0 0;font-size:17px;font-weight:700}
-  .device .cap p{margin:8px auto 0;color:var(--grey);font-size:15px;line-height:1.5;max-width:300px;font-weight:500}
-  .phone{width:200px;margin:0 auto;border-radius:36px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);position:relative;background:#000}
+    background-size:44px 44px;border-radius:var(--radius);padding:44px 44px 40px}
+  .device{text-align:center;display:flex;flex-direction:column}
+  .device-visual{flex:1;display:flex;align-items:center;justify-content:center;min-height:436px;width:100%}
+  .device.wide .device-visual{padding:0 2px}
+  .device .cap{margin-top:24px}
+  .device .cap .ratio{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .device .cap h3{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.3}
+  .device .cap p{margin:8px auto 0;color:var(--grey);font-size:15px;line-height:1.5;max-width:320px;font-weight:500;min-height:68px}
+  .phone{width:188px;margin:0 auto;border-radius:36px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);position:relative;background:#000}
   .phone img{width:100%;aspect-ratio:9/13.2;object-fit:cover;object-position:center 0%}
   .phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:980px;background:#1d1d1f}
-  .screen{border-radius:18px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);background:#000}
-  .screen img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%}
-  .totem{width:200px;margin:0 auto;background:#1d1d1f;border-radius:20px;padding:12px 12px 20px;box-shadow:0 26px 60px rgba(0,0,0,.28)}
-  .totem img{width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:center 20%;border-radius:10px}
-  .totem .qr-card{background:#fff;border-radius:14px;padding:10px;margin:14px auto 0;width:128px}
+  .screen{width:100%;border-radius:18px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);background:#000}
+  .screen img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+  .totem{width:188px;margin:0 auto;background:#1d1d1f;border-radius:20px;padding:12px 12px 18px;box-shadow:0 26px 60px rgba(0,0,0,.28)}
+  .totem img{width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:center 6%;border-radius:10px}
+  .totem .qr-card{background:#fff;border-radius:14px;padding:9px;margin:13px auto 0;width:114px}
   .totem .qr-card img{width:100%;height:auto;aspect-ratio:1;border-radius:6px}
   .totem .qr-label{color:#e8e8ed;font-size:13px;font-weight:600;margin-top:12px;line-height:1.45;padding:0 6px}
 
-  .lang-stage{position:relative;border-radius:var(--radius);overflow:hidden;background:#111;aspect-ratio:16/8;max-width:1020px;margin:0 auto;box-shadow:0 34px 90px rgba(0,0,0,.30)}
-  .lang-stage img{width:100%;height:100%;object-fit:cover;object-position:center 34%}
+  .lang-stage{position:relative;border-radius:var(--radius);overflow:hidden;background:#111;aspect-ratio:3/2;max-width:960px;margin:0 auto;box-shadow:0 34px 90px rgba(0,0,0,.30)}
+  .lang-stage img{width:100%;height:100%;object-fit:cover;object-position:center}
   .lang-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 48%)}
   .voice-tag{position:absolute;top:22px;left:22px;z-index:2;display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:980px;backdrop-filter:blur(8px)}
   .wave{display:inline-flex;align-items:center;gap:2.5px;height:16px}
@@ -266,7 +268,7 @@
   .process-card{background:#161617;border:1px solid rgba(255,255,255,.10);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .process-visual{aspect-ratio:4/3;position:relative;overflow:hidden;background:#0d0d0f}
   .process-visual img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
-  .process-visual.wire img{filter:grayscale(1) brightness(.8) contrast(1.12)}
+  .process-visual.wire img{filter:grayscale(1) sepia(.55) hue-rotate(185deg) saturate(1.5) brightness(.88) contrast(1.08)}
   .process-visual.wire::after{content:"";position:absolute;inset:0;background:
     linear-gradient(rgba(216,171,94,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(216,171,94,.16) 1px,transparent 1px);background-size:34px 34px}
   .script-visual{padding:30px 30px 0;font-size:15px;line-height:1.65;color:#d6d6da}
@@ -370,8 +372,10 @@
     .stage-info .desc{margin-left:auto;margin-right:auto}
     .stage-info .meta{justify-content:center}
     .thumbs{grid-template-columns:repeat(3,1fr)}
-    .formats-stage{grid-template-columns:1fr 1fr;padding:44px 30px 38px}
+    .formats-stage{grid-template-columns:1fr 1fr;padding:40px 30px 36px}
     .device.wide{grid-column:1/-1;order:-1}
+    .device-visual{min-height:0}
+    .device .cap p{min-height:0}
     .process{grid-template-columns:1fr}
     .process-arrow{transform:rotate(90deg);justify-self:center}
     .config{grid-template-columns:1fr;padding:38px 30px;gap:40px}
@@ -406,8 +410,9 @@
     .validation-bar{padding:24px}
     .foot-grid{gap:36px}
     .split{grid-template-columns:1fr;gap:44px}
-    .formats-stage{grid-template-columns:1fr;padding:38px 22px 34px;gap:44px}
-    .lang-stage{aspect-ratio:4/5}
+    .formats-stage{grid-template-columns:1fr;padding:34px 22px 30px;gap:40px}
+    .lang-stage{aspect-ratio:4/3}
+    .lang-stage img{object-position:60% center}
     .subtitle{bottom:26px;white-space:normal;line-height:1.32;width:max-content}
     .steps{grid-template-columns:1fr}
     .config{padding:34px 22px}
@@ -587,9 +592,11 @@
   <div class="wrap">
     <div class="formats-stage">
       <div class="device">
-        <div class="phone">
-          <img src="/sea-bridge-poster.jpg" alt="Film vertical 9:16 du pont en pleine mer sur un téléphone" data-i18n-alt="fmtAlt1" loading="lazy">
-          <span class="notch" aria-hidden="true"></span>
+        <div class="device-visual">
+          <div class="phone">
+            <img src="/assets/bridge-vertical.jpg" alt="Film vertical 9:16 du pont en pleine mer sur un téléphone" data-i18n-alt="fmtAlt1" loading="lazy">
+            <span class="notch" aria-hidden="true"></span>
+          </div>
         </div>
         <div class="cap">
           <div class="ratio">9:16</div>
@@ -598,8 +605,10 @@
         </div>
       </div>
       <div class="device wide">
-        <div class="screen">
-          <img src="/gotthard-poster.jpg" alt="Capsule horizontale 16:9 du tunnel du Gothard sur un écran" data-i18n-alt="fmtAlt2" loading="lazy">
+        <div class="device-visual">
+          <div class="screen">
+            <img src="/assets/bridge-wide.jpg" alt="Capsule horizontale 16:9 du pont en pleine mer : une grue flottante pose un segment du tablier" data-i18n-alt="fmtAlt2" loading="lazy">
+          </div>
         </div>
         <div class="cap">
           <div class="ratio">16:9</div>
@@ -608,10 +617,12 @@
         </div>
       </div>
       <div class="device">
-        <div class="totem">
-          <img src="/lighthouse-poster.jpg" alt="Film du phare en mer sur un totem d’exposition, avec QR code vers la vidéo" data-i18n-alt="fmtAlt3" loading="lazy">
-          <div class="qr-card"><img src="/qr-lighthouse.png" alt="QR code vers la vidéo du phare en mer" width="490" height="490" loading="lazy"></div>
-          <div class="qr-label"><span data-i18n="fmtQr">Le visiteur scanne le code placé à côté de la pièce.</span></div>
+        <div class="device-visual">
+          <div class="totem">
+            <img src="/assets/lighthouse-totem.jpg" alt="Film du phare en mer sur un totem d’exposition, avec QR code vers la vidéo" data-i18n-alt="fmtAlt3" loading="lazy">
+            <div class="qr-card"><img src="/qr-lighthouse.png" alt="QR code vers la vidéo du phare en mer" width="490" height="490" loading="lazy"></div>
+            <div class="qr-label"><span data-i18n="fmtQr">Le visiteur scanne le code placé à côté de la pièce.</span></div>
+          </div>
         </div>
         <div class="cap">
           <div class="ratio" data-i18n="fmt3R">Sur site</div>
@@ -632,7 +643,7 @@
   </div>
   <div class="wrap">
     <div class="lang-stage">
-      <img src="/gotthard-poster.jpg" alt="Film 3D Studio LS : le tunnel du Gothard sous les Alpes, avec sous-titres" data-i18n-alt="langAlt" loading="lazy">
+      <img src="/assets/gotthard-lang.jpg" alt="Film 3D Studio LS : un train rouge sort du tunnel du Gothard, sous les Alpes, avec sous-titres" data-i18n-alt="langAlt" loading="lazy">
       <div class="voice-tag">
         <span class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span id="voiceLabel">Voix off · Français</span>
@@ -673,7 +684,7 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual wire">
-          <img src="/assets/watch-slider-closed.jpg" alt="Montre mécanique en grille technique" data-i18n-alt="procAlt1" loading="lazy">
+          <img src="/assets/bridge-model.jpg" alt="Le pont en pleine mer en modèle 3D, sous une grille technique" data-i18n-alt="procAlt1" loading="lazy">
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step2N">Étape 2</div>
@@ -684,7 +695,7 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual">
-          <img src="/rack-railway-poster.jpg" alt="Film final : un train à crémaillère gravit une pente de 48 %" data-i18n-alt="procAlt2" loading="lazy">
+          <img src="/assets/bridge-final.jpg" alt="Film final : le pont en pleine mer, une grue flottante pose un segment du tablier" data-i18n-alt="procAlt2" loading="lazy">
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step3N">Étape 3</div>
@@ -940,14 +951,14 @@ fmtKicker:"Formats & capabilities",fmtTitle:"One film. <span class=\"serif-i\">E
 fmtSub:"A production designed for the institution and its audiences: the same subject, adapted for your visitors’ phones, your hall screen and the plaque beside the piece.",
 fmtAlt1:"Vertical 9:16 sea-bridge film on a phone",fmt1T:"Vertical · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok and QR codes — where your future visitors discover your collection.",
-fmtAlt2:"Horizontal 16:9 Gotthard tunnel capsule on a screen",fmt2T:"Horizontal · 1 min 30 – 2 min 30",
+fmtAlt2:"Horizontal 16:9 sea-bridge capsule: a floating crane placing a deck segment",fmt2T:"Horizontal · 1 min 30 – 2 min 30",
 fmt2D:"Capsules for your on-site screens, presentations and B2B teams.",
 fmtAlt3:"Offshore lighthouse film on an exhibition totem, with a QR code to the video",fmtQr:"Visitors scan the code placed beside the piece.",
 fmt3R:"On site",fmt3T:"Totem & QR code",fmt3D:"The film beside the piece: visitors scan, and the piece opens on their phone.",
 fmtFoot:"One film, three versions — you only produce once.",
 langKicker:"Native multilingual",langTitle:"Your visitors speak<br>every language.<br>Your films <span class=\"serif-i\">do too.</span>",
 langSub:"Every film can be delivered with native voice-over and subtitles in all the languages you need, with no limitation. Try it below.",
-langAlt:"Studio LS 3D film: the Gotthard tunnel under the Alps, with subtitles",
+langAlt:"Studio LS 3D film: a red train leaving the Gotthard tunnel under the Alps, with subtitles",
 langFoot:"One production, as many language versions as your audiences require.",
 procKicker:"Process",procTitle:"From script to film,<br>before your <span class=\"serif-i\">eyes.</span>",
 procSub:"No black box: you see the story, the model and the result — and you approve before delivery.",
@@ -955,9 +966,9 @@ procScene:"Scene 1 · Hook",procVo:"“This bridge was not built on the sea. It 
 procNote:"Script reviewed and validated with your team before production.",
 step1N:"Step 1",step2N:"Step 2",step3N:"Step 3",
 proc1T:"The script",proc1D:"A short, accurate story, written to be understood in under a minute.",
-procAlt1:"Mechanical watch with technical grid",
+procAlt1:"The sea bridge as a 3D model under a technical grid",
 proc2T:"The 3D model",proc2D:"Your piece or structure rebuilt in 3D, visual details checked one by one.",
-procAlt2:"Final film: a rack railway climbing a 48% slope",
+procAlt2:"Final film: the sea bridge, a floating crane placing a deck segment",
 proc3T:"The final film",proc3D:"Voice-over, subtitles, 9:16 and 16:9 formats — ready for your screens and social channels.",
 vbTitle:"You stay in control:",vb1:"Script validated before production",vb2:"Visual details checked",vb3:"Languages and formats of your choice",
 trialKicker:"Free trial · No commitment",trialTitle:"See your piece<br>in 3D. <span class=\"serif-i\">Free.</span>",
@@ -1026,14 +1037,14 @@ fmtKicker:"Formate & Leistungen",fmtTitle:"Ein Film. <span class=\"serif-i\">All
 fmtSub:"Eine Produktion für die Institution und ihr Publikum: dasselbe Thema, angepasst für die Handys Ihrer Besucher, den Bildschirm in Ihrer Halle und die Tafel neben dem Exponat.",
 fmtAlt1:"Vertikaler 9:16-Film der Meeresbrücke auf einem Handy",fmt1T:"Hochformat · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok und QR-Codes — dort, wo Ihre künftigen Besucher Ihre Sammlung entdecken.",
-fmtAlt2:"Horizontaler 16:9-Kurzfilm zum Gotthardtunnel auf einem Bildschirm",fmt2T:"Querformat · 1:30–2:30 Min.",
+fmtAlt2:"Horizontaler 16:9-Kurzfilm zur Meeresbrücke: ein Schwimmkran setzt ein Fahrbahnsegment ein",fmt2T:"Querformat · 1:30–2:30 Min.",
 fmt2D:"Kurzfilme für Ihre Bildschirme vor Ort, Präsentationen und B2B-Teams.",
 fmtAlt3:"Film zum Leuchtturm im Meer auf einer Ausstellungssäule, mit QR-Code zum Video",fmtQr:"Besucher scannen den Code neben dem Exponat.",
 fmt3R:"Vor Ort",fmt3T:"Säule & QR-Code",fmt3D:"Der Film neben dem Exponat: Besucher scannen, und das Exponat öffnet sich auf ihrem Handy.",
 fmtFoot:"Ein Film, drei Versionen — Sie produzieren nur einmal.",
 langKicker:"Mehrsprachig, muttersprachlich",langTitle:"Ihre Besucher sprechen<br>alle Sprachen.<br>Ihre Filme <span class=\"serif-i\">auch.</span>",
 langSub:"Jeder Film kann mit muttersprachlichem Voice-over und Untertiteln in allen benötigten Sprachen geliefert werden, ohne Einschränkung. Probieren Sie es unten aus.",
-langAlt:"3D-Film von Studio LS: der Gotthardtunnel unter den Alpen, mit Untertiteln",
+langAlt:"3D-Film von Studio LS: ein roter Zug verlässt den Gotthardtunnel unter den Alpen, mit Untertiteln",
 langFoot:"Eine Produktion, so viele Sprachversionen, wie Ihr Publikum braucht.",
 procKicker:"Ablauf",procTitle:"Vom Skript zum Film,<br>unter Ihren <span class=\"serif-i\">Augen.</span>",
 procSub:"Keine Blackbox: Sie sehen Erzählung, Modell und Ergebnis — und geben vor der Lieferung frei.",
@@ -1041,9 +1052,9 @@ procScene:"Szene 1 · Einstieg",procVo:"«Diese Brücke wurde nicht auf dem Meer
 procNote:"Skript vor der Produktion mit Ihrem Team geprüft und freigegeben.",
 step1N:"Schritt 1",step2N:"Schritt 2",step3N:"Schritt 3",
 proc1T:"Das Skript",proc1D:"Eine kurze, genaue Erzählung, geschrieben, um in unter einer Minute verstanden zu werden.",
-procAlt1:"Mechanische Uhr mit technischem Raster",
+procAlt1:"Die Meeresbrücke als 3D-Modell unter einem technischen Raster",
 proc2T:"Das 3D-Modell",proc2D:"Ihr Exponat oder Bauwerk in 3D nachgebaut, visuelle Details einzeln geprüft.",
-procAlt2:"Finaler Film: eine Zahnradbahn erklimmt eine 48-%-Steigung",
+procAlt2:"Finaler Film: die Meeresbrücke, ein Schwimmkran setzt ein Fahrbahnsegment ein",
 proc3T:"Der finale Film",proc3D:"Voice-over, Untertitel, Formate 9:16 und 16:9 — bereit für Ihre Bildschirme und Kanäle.",
 vbTitle:"Sie behalten die Kontrolle:",vb1:"Skript vor Produktion freigegeben",vb2:"Visuelle Details geprüft",vb3:"Sprachen und Formate nach Wahl",
 trialKicker:"Kostenloser Testfilm · Unverbindlich",trialTitle:"Ihr Exponat in 3D.<br><span class=\"serif-i\">Kostenlos.</span>",
@@ -1112,14 +1123,14 @@ fmtKicker:"Formati & competenze",fmtTitle:"Un film. <span class=\"serif-i\">Tutt
 fmtSub:"Una produzione pensata per l’istituzione e il suo pubblico: lo stesso tema, declinato per il telefono dei visitatori, lo schermo della vostra hall e la targa accanto all’oggetto.",
 fmtAlt1:"Film verticale 9:16 del ponte in mare su un telefono",fmt1T:"Verticale · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok e QR code — dove i vostri futuri visitatori scoprono la vostra collezione.",
-fmtAlt2:"Breve film orizzontale 16:9 della galleria del Gottardo su uno schermo",fmt2T:"Orizzontale · 1 min 30 – 2 min 30",
+fmtAlt2:"Breve film orizzontale 16:9 del ponte in mare: una gru galleggiante posa un segmento dell’impalcato",fmt2T:"Orizzontale · 1 min 30 – 2 min 30",
 fmt2D:"Brevi film per i vostri schermi in sede, le presentazioni e i team B2B.",
 fmtAlt3:"Film del faro in mare su un totem espositivo, con codice QR verso il video",fmtQr:"Il visitatore scansiona il codice accanto all’oggetto.",
 fmt3R:"In sede",fmt3T:"Totem & QR code",fmt3D:"Il film accanto all’oggetto: il visitatore scansiona e l’oggetto si apre sul suo telefono.",
 fmtFoot:"Un solo film, tre declinazioni — producete una volta sola.",
 langKicker:"Multilingue madrelingua",langTitle:"I vostri visitatori parlano<br>tutte le lingue.<br>I vostri film <span class=\"serif-i\">anche.</span>",
 langSub:"Ogni film può essere consegnato con voce narrante e sottotitoli madrelingua in tutte le lingue necessarie, senza limiti. Provate qui sotto.",
-langAlt:"Film 3D Studio LS: la galleria del Gottardo sotto le Alpi, con sottotitoli",
+langAlt:"Film 3D Studio LS: un treno rosso esce dalla galleria del Gottardo sotto le Alpi, con sottotitoli",
 langFoot:"Una sola produzione, tante versioni linguistiche quante ne richiede il vostro pubblico.",
 procKicker:"Processo",procTitle:"Dallo script al film,<br>sotto i vostri <span class=\"serif-i\">occhi.</span>",
 procSub:"Nessuna scatola nera: vedete il racconto, il modello e il risultato — e approvate prima della consegna.",
@@ -1127,9 +1138,9 @@ procScene:"Scena 1 · Apertura",procVo:"«Questo ponte non è stato costruito su
 procNote:"Script riletto e validato con il vostro team prima della produzione.",
 step1N:"Passaggio 1",step2N:"Passaggio 2",step3N:"Passaggio 3",
 proc1T:"Lo script",proc1D:"Un racconto breve ed esatto, scritto per essere capito in meno di un minuto.",
-procAlt1:"Orologio meccanico con griglia tecnica",
+procAlt1:"Il ponte in mare come modello 3D sotto una griglia tecnica",
 proc2T:"Il modello 3D",proc2D:"Il vostro oggetto o la vostra opera ricostruiti in 3D, dettagli visivi verificati uno a uno.",
-procAlt2:"Film finale: un treno a cremagliera sale una pendenza del 48 %",
+procAlt2:"Film finale: il ponte in mare, una gru galleggiante posa un segmento dell’impalcato",
 proc3T:"Il film finale",proc3D:"Voce narrante, sottotitoli, formati 9:16 e 16:9 — pronto per i vostri schermi e canali social.",
 vbTitle:"Mantenete il controllo:",vb1:"Script validato prima della produzione",vb2:"Dettagli visivi verificati",vb3:"Lingue e formati a scelta",
 trialKicker:"Prova gratuita · Senza impegno",trialTitle:"Vedete il vostro oggetto<br>in 3D. <span class=\"serif-i\">Gratis.</span>",
