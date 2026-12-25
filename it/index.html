@@ -33,9 +33,33 @@
 <meta name="twitter:image" content="https://studiols.ch/og-image.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="/sea-bridge-poster.jpg" fetchpriority="high">
+<script>
+/* Aperçu uniquement : sur studiols.ch, les chemins absolus sont utilisés tels quels.
+   Hors studiols.ch, un asset absolu introuvable est remplacé par sa copie locale. */
+(function(){
+  if(/^(www\.)?studiols\.ch$/.test(location.hostname))return;
+  function local(p){var f=(p||"").split("/").pop();return f?["assets",f].join("/"):"";}
+  document.addEventListener("error",function(e){
+    var t=e.target;
+    if(!t||!t.getAttribute||(t.dataset&&t.dataset.localFallback))return;
+    var p=t.getAttribute("src")||t.getAttribute("href");
+    if(!p||p.charAt(0)!=="/")return;
+    if(t.dataset)t.dataset.localFallback="1";
+    if(t.tagName==="IMG")t.src=local(p);
+    else if(t.tagName==="LINK")t.href=local(p);
+  },true);
+  document.addEventListener("DOMContentLoaded",function(){
+    document.querySelectorAll("video[poster]").forEach(function(v){
+      var fix=function(){var q=v.getAttribute("poster");if(q&&q.charAt(0)==="/")v.poster=local(q);};
+      fix();
+      new MutationObserver(fix).observe(v,{attributes:true,attributeFilter:["poster"]});
+    });
+  });
+})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ProfessionalService","@id":"https://studiols.ch/#organization","name":"Studio LS","url":"https://studiols.ch/","email":"contact@studiols.ch","image":"https://studiols.ch/og-image.jpg","description":"Studio basé en Suisse spécialisé dans les films et animations 3D explicatifs réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe.","address":{"@type":"PostalAddress","addressCountry":"CH"},"areaServed":[{"@type":"Country","name":"Switzerland"},{"@type":"Place","name":"Europe"}],"serviceType":["Films explicatifs 3D","Animation 3D pour musées et institutions culturelles","Vidéos explicatives 3D ingénierie, science et horlogerie","Production vidéo 3D B2B multilingue"],"knowsLanguage":["fr","en"],"sameAs":["https://x.com/studiols3d"]},
+{"@type":"ProfessionalService","@id":"https://studiols.ch/#organization","name":"Studio LS","url":"https://studiols.ch/","email":"contact@studiols.ch","image":"https://studiols.ch/og-image.jpg","description":"Studio basé en Suisse spécialisé dans les films et animations 3D explicatifs réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe.","address":{"@type":"PostalAddress","addressCountry":"CH"},"areaServed":[{"@type":"Country","name":"Switzerland"},{"@type":"Place","name":"Europe"}],"serviceType":["Films explicatifs 3D","Animation 3D pour musées et institutions culturelles","Vidéos explicatives 3D ingénierie, science et horlogerie","Production vidéo 3D B2B multilingue"],"knowsLanguage":["fr","en","de","it"],"sameAs":["https://x.com/studiols3d"]},
 {"@type":"WebSite","@id":"https://studiols.ch/#website","url":"https://studiols.ch/","name":"Studio LS","inLanguage":["fr","en","de","it"],"publisher":{"@id":"https://studiols.ch/#organization"}},
 {"@type":"WebPage","@id":"https://studiols.ch/#webpage","url":"https://studiols.ch/","name":"Studio LS — Films explicatifs 3D pour musées, science & B2B (Suisse)","inLanguage":"fr","isPartOf":{"@id":"https://studiols.ch/#website"},"about":{"@id":"https://studiols.ch/#organization"}},
 {"@type":"ItemList","@id":"https://studiols.ch/#showcase","name":"Exemples de films explicatifs 3D — Studio LS","inLanguage":"fr","itemListElement":[
@@ -71,7 +95,7 @@
     padding:14px 28px;font-size:17px;font-weight:600;min-height:52px;text-align:center;transition:background .2s ease,transform .2s ease}
   .btn:hover{background:#9a6a2f;text-decoration:none}
   .btn:active{transform:scale(.98)}
-  .btn.small{padding:8px 18px;font-size:14px;min-height:38px}
+  .btn.small{padding:8px 18px;font-size:14px;min-height:42px;white-space:nowrap}
   .btn.ghost{background:transparent;color:var(--bronze-dark);border:1px solid var(--bronze-dark)}
   .btn.ghost:hover{background:rgba(138,90,36,.07)}
   .btn.light-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(8px)}
@@ -79,21 +103,20 @@
   .serif-i{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;letter-spacing:-.01em;color:#a97c3f}
   .dark .serif-i,.trial .serif-i,.hero .serif-i{color:var(--bronze-light)}
 
-  nav{position:sticky;top:0;z-index:60;background:rgba(251,251,253,.86);
-    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(0,0,0,.08)}
+  nav{position:sticky;top:0;z-index:60;background:#fbfbfd;
+    border-bottom:1px solid rgba(0,0,0,.10);box-shadow:0 1px 0 rgba(0,0,0,.02)}
   .scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--bronze);z-index:2}
   .nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:26px;position:relative}
-  .logo{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .logo{font-size:19px;font-weight:700;letter-spacing:.015em;color:var(--ink);white-space:nowrap}
   .logo:hover{text-decoration:none}
   .logo span{color:var(--grey);font-weight:500}
   .nav-links{display:flex;gap:24px;margin-left:auto}
   .nav-links a{color:var(--ink);font-size:14px;padding:10px 0;white-space:nowrap}
   .nav-links a:hover{color:var(--bronze-dark);text-decoration:none}
-  .lang-switch{display:flex;gap:2px;align-items:center}
-  .lang-switch button{background:none;border:0;font-size:13px;font-weight:600;color:var(--grey);padding:8px 6px;min-height:38px;border-radius:8px}
-  .lang-switch button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--bronze-light);text-decoration-thickness:2px}
-  .lang-switch .sep{color:var(--line);font-size:12px}
+  .lang-switch{display:flex;gap:2px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:980px;padding:3px}
+  .lang-switch button{background:none;border:0;font-size:14px;font-weight:600;color:var(--grey);padding:9px 10px;min-width:46px;min-height:44px;border-radius:980px}
+  .lang-switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.16),inset 0 -2px 0 var(--bronze-light)}
+  .lang-switch .sep{display:none}
 
   .hero{position:relative;background:var(--black);color:#f5f5f7;overflow:hidden}
   .hero-bg{position:absolute;inset:-8% 0;will-change:transform}
@@ -140,27 +163,34 @@
   .chip-btn:hover{border-color:var(--ink)}
   .chip-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  .reveal-stage{--pos:50%;position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0a0c;
-    aspect-ratio:16/9;max-height:640px;margin:0 auto;box-shadow:0 34px 90px rgba(0,0,0,.28);touch-action:pan-y}
-  .reveal-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
-  .reveal-before{filter:grayscale(1) brightness(.4) contrast(1.05) blur(1px)}
-  .reveal-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .reveal-stage{--pos:18%;position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0a0c;
+    aspect-ratio:5/6;max-width:720px;margin:0 auto;box-shadow:0 34px 90px rgba(0,0,0,.28);
+    touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .reveal-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;pointer-events:none;-webkit-user-drag:none}
+  .reveal-before{filter:brightness(.97) saturate(.92) contrast(1.02)}
+  .reveal-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0);transform:scale(2.35);transform-origin:34% 76%;
+    filter:brightness(1.22) saturate(1.5) contrast(1.1)}
+  .reveal-glow{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 calc(100% - var(--pos)) 0 0);
+    background:radial-gradient(circle at 34% 76%,rgba(216,171,94,.34),transparent 46%),
+    linear-gradient(rgba(216,171,94,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(216,171,94,.13) 1px,transparent 1px);
+    background-size:auto,38px 38px,38px 38px;mix-blend-mode:screen}
   .reveal-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.8);pointer-events:none}
-  .reveal-handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;
-    background:rgba(0,0,0,.45);border:1.5px solid #fff;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:20px;font-weight:700;letter-spacing:2px;pointer-events:none;box-shadow:0 10px 34px rgba(0,0,0,.5)}
-  .reveal-tag{position:absolute;top:24px;max-width:44%;color:#fff;pointer-events:none;text-shadow:0 1px 16px rgba(0,0,0,.85)}
-  .reveal-tag .t{font-size:clamp(19px,3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
-  .reveal-tag .d{font-size:15px;color:#e8e8ed;margin-top:6px;line-height:1.45}
-  .reveal-tag.after{left:28px}
-  .reveal-tag.before{right:28px;text-align:right}
-  .reveal-range{position:absolute;inset:0;width:100%;height:100%;background:transparent;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
-  .reveal-range::-webkit-slider-runnable-track{background:transparent;height:100%}
-  .reveal-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:64px;height:64px;background:transparent;border:0}
-  .reveal-range::-moz-range-track{background:transparent;height:100%}
-  .reveal-range::-moz-range-thumb{width:64px;height:64px;background:transparent;border:0;border-radius:50%}
-  .reveal-range:focus-visible{outline:3px solid var(--bronze-light);outline-offset:-3px}
-  .reveal-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .reveal-handle{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;
+    background:rgba(0,0,0,.58);border:2px solid #fff;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:20px;font-weight:700;letter-spacing:2px;pointer-events:none;box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 0 5px rgba(216,171,94,.35)}
+  .reveal-stage:not(.touched) .reveal-handle{animation:reveal-nudge 2.2s ease-in-out infinite}
+  @keyframes reveal-nudge{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 12px),-50%)}}
+  .reveal-tag{position:absolute;top:22px;max-width:45%;color:#fff;pointer-events:none;
+    background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:13px 17px}
+  .reveal-tag .t{font-size:clamp(19px,3vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
+  .reveal-tag .d{font-size:14.5px;color:#e8e8ed;margin-top:6px;line-height:1.45}
+  .reveal-tag.after{left:22px;opacity:var(--after-op,.45)}
+  .reveal-tag.before{right:22px;text-align:right;opacity:var(--before-op,1)}
+  .reveal-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
+    background:rgba(0,0,0,.68);color:#fff;font-size:15px;font-weight:600;padding:11px 20px;border-radius:980px;
+    border:1px solid rgba(255,255,255,.35);transition:opacity .3s ease}
+  .reveal-stage.touched .reveal-hint{opacity:0}
+  .reveal-stage:focus-visible{outline:3px solid var(--bronze-light);outline-offset:3px}
 
   .cat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
   .cat-btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#f5f5f7;border-radius:980px;padding:11px 22px;font-size:15.5px;font-weight:600;min-height:46px;transition:all .2s ease}
@@ -182,11 +212,12 @@
   .stage-info .meta span{border:1px solid rgba(255,255,255,.3);border-radius:980px;padding:8px 16px;font-size:14px;font-weight:600;color:#e8e8ed}
   .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
   .thumb{border:3px solid transparent;border-radius:20px;overflow:hidden;padding:0;background:#111;text-align:left;position:relative;min-height:44px;transition:border-color .2s ease}
-  .thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;opacity:.78;transition:opacity .2s ease,transform .4s ease}
+  .thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 8%;opacity:.85;transition:opacity .2s ease,transform .4s ease}
   .thumb:hover img{opacity:1;transform:scale(1.04)}
   .thumb[aria-pressed="true"]{border-color:var(--bronze-light)}
   .thumb[aria-pressed="true"] img{opacity:1}
-  .thumb .tt{position:absolute;left:12px;right:12px;bottom:10px;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.9);line-height:1.25}
+  .thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);pointer-events:none}
+  .thumb .tt{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.9);line-height:1.25}
   .thumb .tt small{display:block;font-weight:500;color:#e8e8ed;font-size:12px;margin-top:2px}
   .thumb[hidden]{display:none}
 
@@ -311,12 +342,12 @@
   footer{background:var(--bg2);color:var(--grey);font-size:13.5px;padding:48px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot-in{max-width:1180px;margin:0 auto;padding:0 24px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid var(--line)}
-  .foot-brand{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+  .foot-brand{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.015em}
   .foot-grid p{margin:12px 0 0;line-height:1.65;max-width:380px}
   .foot-grid h3{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
   .foot-grid ul{margin:0;padding:0;list-style:none}
-  .foot-grid li{margin:4px 0}
-  footer a{color:var(--grey);padding:5px 0;display:inline-block}
+  .foot-grid li{margin:0}
+  footer a{color:var(--grey);padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
   footer a:hover{color:var(--bronze-dark)}
   .legal{padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;line-height:1.65}
   .legal h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
@@ -328,6 +359,7 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+  @media (max-width:1260px){.logo span{display:none}.nav-in{gap:18px}.nav-links{gap:19px}}
   @media (max-width:1080px){
     .nav-links{display:none}
     .nav-in .lang-switch{margin-left:auto}
@@ -360,11 +392,22 @@
     .hero-in{padding:52px 20px 46px}
     .hero .cta-row .btn{width:100%;white-space:normal}
     .hero-meta{gap:16px 22px;margin-top:38px}
-    .reveal-stage{aspect-ratio:4/5}
-    .reveal-tag{top:18px;max-width:47%}
-    .reveal-tag.after{left:18px}
-    .reveal-tag.before{right:18px}
+    .reveal-tag{top:16px;max-width:46%;padding:10px 13px;border-radius:14px}
+    .reveal-tag.after{left:16px}
+    .reveal-tag.before{right:16px}
     .reveal-tag .d{display:none}
+    .reveal-hint{bottom:16px;font-size:14px;padding:10px 16px;max-width:92%;white-space:normal;text-align:center}
+    .blueprint-note{font-size:11.5px;letter-spacing:.06em;text-align:center}
+    .assurance{grid-template-columns:1fr;margin-bottom:64px}
+    .assurance div{display:flex;align-items:baseline;gap:20px;padding:20px 2px}
+    .assurance div+div{border-left:0;border-top:1px solid var(--line);padding-left:2px}
+    .assurance div:nth-child(3){border-left:0;padding-left:2px}
+    .assurance div:nth-child(n+3){border-top:1px solid var(--line)}
+    .assurance .big{flex:0 0 37%;font-size:23px;line-height:1.15}
+    .assurance .lbl{margin-top:0;font-size:15.5px}
+    .process-visual.script-visual{aspect-ratio:auto;padding-bottom:30px}
+    .validation-bar{padding:24px}
+    .foot-grid{gap:36px}
     .split{grid-template-columns:1fr;gap:44px}
     .formats-stage{grid-template-columns:1fr;padding:38px 22px 34px;gap:44px}
     .lang-stage{aspect-ratio:4/5}
@@ -377,15 +420,19 @@
     body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .mobile-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;
       padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-      background:rgba(251,251,253,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
-      border-top:1px solid rgba(0,0,0,.10);transform:translateY(110%);transition:transform .35s ease}
+      background:#fff;border-top:1px solid rgba(0,0,0,.12);box-shadow:0 -8px 28px rgba(0,0,0,.12);
+      transform:translateY(110%);transition:transform .35s ease}
     .mobile-cta.show{transform:translateY(0)}
     .mobile-cta .btn{flex:1;padding:13px 16px;font-size:16px;min-height:50px}
     .mobile-cta .btn.ghost{flex:0 0 auto;background:#fff}
   }
+  @media (max-width:640px){
+    .nav-in{height:62px;padding:0 16px;gap:12px}
+    .nav-in .btn.small{display:none}
+    .logo{font-size:17px}
+    .lang-switch button{min-width:44px;min-height:44px;padding:9px 8px;font-size:14px}
+  }
   @media (max-width:480px){
-    .lang-switch button{padding:8px 4px;font-size:12.5px}
-    .nav-in .btn.small{font-size:13px;padding:8px 12px}
     .thumbs{grid-template-columns:repeat(2,1fr)}
   }
 </style>
@@ -427,7 +474,7 @@
       <p class="sub" data-i18n="heroSub">Des films 3D réalistes qui révèlent vos pièces et vos mécanismes. Pour les musées, la science, l’ingénierie et les équipes B2B — un récit visuel clair, validé avec votre équipe.</p>
       <div class="cta-row">
         <a class="btn" href="#essai" data-i18n="heroCta">Demander mon essai 3D gratuit</a>
-        <a class="btn light-ghost" href="#films" data-i18n="heroCta2">▶&nbsp; Voir les films</a>
+        <a class="btn light-ghost" href="#films" data-i18n="heroCta2">▶ Voir les films</a>
       </div>
       <div class="hero-meta">
         <div><b data-i18n="hm1b">30–40 s offertes</b><span data-i18n="hm1">sur votre pièce, sans engagement</span></div>
@@ -451,30 +498,25 @@
   <div class="sec-head">
     <p class="kicker" data-i18n="revKicker">Le principe</p>
     <h2 data-i18n-html="revTitle">Une pièce fermée ne<br>raconte <span class="serif-i">rien.</span></h2>
-    <p data-i18n="revSub">Derrière une vitrine, un mécanisme reste muet. En 3D, il s’ouvre, se démonte et s’explique — sans jamais toucher l’original. Faites glisser :</p>
+    <p data-i18n="revSub">Derrière une vitrine, un mécanisme reste muet. En 3D, il s’ouvre, se démonte et s’explique — sans jamais toucher l’original. Glissez le curseur pour révéler l’intérieur.</p>
   </div>
   <div class="wrap">
     <div class="blueprint-note" aria-hidden="true"><span class="tick">+</span><span data-i18n="revNote">Vue éclatée · Montre mécanique</span><span class="tick">+</span></div>
-    <div class="reveal-stage" id="revealStage">
-      <img class="reveal-before" src="/watch-poster.jpg" alt="Montre mécanique en 3D, cadran fermé" data-i18n-alt="revAlt" loading="lazy">
-      <img class="reveal-after" src="/watch-poster.jpg" alt="" aria-hidden="true" loading="lazy">
+    <div class="reveal-stage" id="revealStage" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Révéler le mécanisme : glissez pour passer de la pièce fermée à l’intérieur">
+      <img class="reveal-before" src="/assets/watch-reveal.jpg" alt="Montre mécanique fermée en 3D, cadran visible" data-i18n-alt="revAlt" loading="lazy" draggable="false">
+      <img class="reveal-after" src="/assets/watch-reveal.jpg" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <div class="reveal-glow" aria-hidden="true"></div>
       <div class="reveal-tag after">
-        <div class="t" data-i18n-html="revAfterT">Ce que montre<br>le film</div>
-        <div class="d" data-i18n="revAfterD">Le ressort, le rouage et l’échappement, dans l’ordre.</div>
+        <div class="t" data-i18n-html="revAfterT">L’intérieur,<br>révélé</div>
+        <div class="d" data-i18n="revAfterD">Ressort, rouage et échappement, en gros plan.</div>
       </div>
       <div class="reveal-tag before">
-        <div class="t" data-i18n-html="revBeforeT">Ce que voit<br>le visiteur</div>
-        <div class="d" data-i18n="revBeforeD">Une pièce fermée, derrière une vitrine.</div>
+        <div class="t" data-i18n-html="revBeforeT">La pièce<br>fermée</div>
+        <div class="d" data-i18n="revBeforeD">Ce que voit le visiteur derrière la vitrine.</div>
       </div>
       <div class="reveal-line" aria-hidden="true"></div>
       <div class="reveal-handle" aria-hidden="true">‹›</div>
-      <input class="reveal-range" id="revealRange" type="range" min="0" max="100" value="50" step="1"
-        aria-label="Révéler le mécanisme : faites glisser pour passer de la pièce fermée à la vue éclatée">
-    </div>
-    <div class="reveal-controls" role="group" aria-label="Position du curseur de révélation">
-      <button class="chip-btn" type="button" data-pos="4" aria-pressed="false" data-i18n="revChip1">Pièce fermée</button>
-      <button class="chip-btn" type="button" data-pos="50" aria-pressed="true" data-i18n="revChip2">Moitié-moitié</button>
-      <button class="chip-btn" type="button" data-pos="96" aria-pressed="false" data-i18n="revChip3">Entièrement révélé</button>
+      <div class="reveal-hint" data-i18n="revHint">Glissez pour révéler l’intérieur →</div>
     </div>
     <p class="stage-note" data-i18n="revFoot">Extrait de notre film « Montre mécanique » — sur votre sujet, c’est votre pièce qui s’ouvre ainsi.</p>
   </div>
@@ -589,7 +631,7 @@
   <div class="sec-head">
     <p class="kicker" data-i18n="langKicker">Multilingue natif</p>
     <h2 data-i18n-html="langTitle">Vos visiteurs parlent<br>toutes les langues.<br>Vos films <span class="serif-i">aussi.</span></h2>
-    <p data-i18n="langSub">Chaque film peut être livré avec une voix off et des sous-titres natifs dans toutes les langues nécessaires, sans limitation. Essayez :</p>
+    <p data-i18n="langSub">Chaque film peut être livré avec une voix off et des sous-titres natifs dans toutes les langues nécessaires, sans limitation. Essayez ci-dessous.</p>
   </div>
   <div class="wrap">
     <div class="lang-stage">
@@ -601,11 +643,11 @@
       <div class="subtitle" id="subtitle">« Comment percer 57 km sous les Alpes ? »</div>
     </div>
     <div class="lang-pills" role="group" aria-label="Langue des sous-titres">
-      <button class="chip-btn" type="button" aria-pressed="true" data-voice="Voix off · Français" data-sub="« Comment percer 57 km sous les Alpes ? »">Français</button>
-      <button class="chip-btn" type="button" aria-pressed="false" data-voice="Voice-over · English" data-sub="“How do you drill 57 km under the Alps?”">English</button>
-      <button class="chip-btn" type="button" aria-pressed="false" data-voice="Sprecher · Deutsch" data-sub="«Wie bohrt man 57 km unter den Alpen?»">Deutsch</button>
-      <button class="chip-btn" type="button" aria-pressed="false" data-voice="Voce narrante · Italiano" data-sub="«Come si scavano 57 km sotto le Alpi?»">Italiano</button>
-      <button class="chip-btn" type="button" aria-pressed="false" data-voice="Voz en off · Español" data-sub="« ¿Cómo se perforan 57 km bajo los Alpes? »">Español</button>
+      <button class="chip-btn" type="button" aria-pressed="true" data-langcode="fr" data-voice="Voix off · Français" data-sub="« Comment percer 57 km sous les Alpes ? »">Français</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-langcode="en" data-voice="Voice-over · English" data-sub="“How do you drill 57 km under the Alps?”">English</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-langcode="de" data-voice="Sprecher · Deutsch" data-sub="«Wie bohrt man 57 km unter den Alpen?»">Deutsch</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-langcode="it" data-voice="Voce narrante · Italiano" data-sub="«Come si scavano 57 km sotto le Alpi?»">Italiano</button>
+      <button class="chip-btn" type="button" aria-pressed="false" data-langcode="es" data-voice="Voz en off · Español" data-sub="« ¿Cómo se perforan 57 km bajo los Alpes? »">Español</button>
     </div>
     <p class="stage-note" data-i18n="langFoot">Une seule production, autant de versions linguistiques que vos publics l’exigent.</p>
   </div>
@@ -634,7 +676,7 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual wire">
-          <img src="/watch-poster.jpg" alt="Modèle 3D d’une montre mécanique, en grille technique" data-i18n-alt="procAlt1" loading="lazy">
+          <img src="/assets/watch-reveal.jpg" alt="Modèle 3D d’une montre mécanique, en grille technique" data-i18n-alt="procAlt1" loading="lazy">
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step2N">Étape 2</div>
@@ -709,7 +751,7 @@
         <div class="field">
           <span><label for="subjectInput" data-i18n="cfgF2">2 · La pièce ou le sujet</label></span>
           <input type="text" id="subjectInput" maxlength="120" autocomplete="off"
-            placeholder="Ex. : notre locomotive à vapeur de 1912" data-i18n-ph="cfgPh">
+            placeholder="Ex. : locomotive à vapeur de 1912" data-i18n-ph="cfgPh">
         </div>
 
         <div class="field">
@@ -849,7 +891,7 @@
       </div>
     </div>
     <div class="foot-base">
-      <span>© <span id="year">2026</span> Studio LS · studiols.ch</span>
+      <span>© <span id="year">2026</span> STUDIO LS · studiols.ch</span>
       <span data-i18n="footNote">Films explicatifs 3D — musées, science, ingénierie, horlogerie, B2B</span>
     </div>
   </div>
@@ -879,11 +921,11 @@ heroAlt:"Studio LS 3D film: a cable-stayed bridge under construction at sea, a f
 heroPlay:"Play the film · 39 s",
 heroCap:"<b>Sea bridge</b> — how to build a bridge in the middle of the ocean, segment by segment.",
 revKicker:"The principle",revTitle:"A closed object<br>says <span class=\"serif-i\">nothing.</span>",
-revSub:"Behind glass, a mechanism stays silent. In 3D, it opens, comes apart and explains itself — without ever touching the original. Drag:",
-revNote:"Exploded view · Mechanical watch",revAlt:"Mechanical watch in 3D, closed dial",
-revAfterT:"What the film<br>shows",revAfterD:"The spring, the gear train and the escapement, in order.",
-revBeforeT:"What the visitor<br>sees",revBeforeD:"A closed object, behind glass.",
-revChip1:"Closed",revChip2:"Halfway",revChip3:"Fully revealed",
+revSub:"Behind glass, a mechanism stays silent. In 3D, it opens, comes apart and explains itself — without ever touching the original. Drag the slider to reveal the inside.",
+revNote:"Exploded view · Mechanical watch",revAlt:"Closed mechanical watch in 3D, dial visible",
+revAfterT:"The inside,<br>revealed",revAfterD:"Spring, gear train and escapement, up close.",
+revBeforeT:"The closed<br>piece",revBeforeD:"What visitors see behind glass.",
+revHint:"Drag to reveal the inside →",revAria:"Reveal the mechanism: drag to go from the closed piece to the inside view",
 revFoot:"From our film “Mechanical Watch” — on your subject, it is your piece that opens like this.",
 filmsKicker:"Film examples",filmsTitle:"Watch. It is clearer<br>than a <span class=\"serif-i\">speech.</span>",
 filmsSub:"Six films, three worlds. Pick a category, tap a film, play it with sound.",
@@ -907,7 +949,7 @@ fmtAlt3:"Leaning Tower of Pisa film on an exhibition totem",fmtQr:"Visitors scan
 fmt3R:"On site",fmt3T:"Totem & QR code",fmt3D:"The film beside the piece: visitors scan, and the piece opens on their phone.",
 fmtFoot:"One film, three versions — you only produce once.",
 langKicker:"Native multilingual",langTitle:"Your visitors speak<br>every language.<br>Your films <span class=\"serif-i\">do too.</span>",
-langSub:"Every film can be delivered with native voice-over and subtitles in all the languages you need, with no limitation. Try it:",
+langSub:"Every film can be delivered with native voice-over and subtitles in all the languages you need, with no limitation. Try it below.",
 langAlt:"Studio LS 3D film: the Gotthard tunnel under the Alps, with subtitles",
 langFoot:"One production, as many language versions as your audiences require.",
 procKicker:"Process",procTitle:"From script to film,<br>before your <span class=\"serif-i\">eyes.</span>",
@@ -928,7 +970,7 @@ tStep2T:"Receive a 3D trial",tStep2D:"A free custom 3D video of 30 to 40 seconds
 tStep3T:"Continue only if it fits",tStep3D:"If the film meets your expectations, we discuss a monthly production tailored to your calendar.",
 cfgTitle:"Set up your trial",cfgSub:"Four choices and your email is ready. Nothing is sent automatically: you review it, then send it from your own mailbox.",
 cfgF1:"1 · Your institution",optMuseum:"Museum / heritage",optScience:"Science / technical",optWatch:"Horology / manufacture",optB2b:"Engineering / B2B",optOther:"Other institution",
-cfgF2:"2 · The piece or subject",cfgPh:"E.g.: our 1912 steam locomotive",
+cfgF2:"2 · The piece or subject",cfgPh:"E.g. our 1912 steam locomotive",
 cfgF3:"3 · The format",optVertical:"Vertical 9:16",optHorizontal:"Horizontal 16:9",optBoth:"Both",optTbd:"To decide together",
 cfgF4:"4 · The languages",optLangOther:"Other(s)",
 epHead:"Your email, ready to send",epTo:"To:",epSend:"Open in my mailbox",epCopy:"Or copy the email text",
@@ -965,11 +1007,11 @@ heroAlt:"3D-Film von Studio LS: eine Schrägseilbrücke im Bau im Meer, ein Schw
 heroPlay:"Film abspielen · 39 s",
 heroCap:"<b>Brücke im Meer</b> — wie eine Brücke mitten im Ozean gebaut wird, Segment für Segment.",
 revKicker:"Das Prinzip",revTitle:"Ein geschlossenes Exponat<br>erzählt <span class=\"serif-i\">nichts.</span>",
-revSub:"Hinter Glas bleibt ein Mechanismus stumm. In 3D öffnet er sich, zerlegt sich und erklärt sich selbst — ohne das Original je zu berühren. Ziehen Sie:",
-revNote:"Explosionsansicht · Mechanische Uhr",revAlt:"Mechanische Uhr in 3D, geschlossenes Zifferblatt",
-revAfterT:"Was der Film<br>zeigt",revAfterD:"Feder, Räderwerk und Hemmung, der Reihe nach.",
-revBeforeT:"Was Besucher<br>sehen",revBeforeD:"Ein geschlossenes Exponat hinter Glas.",
-revChip1:"Geschlossen",revChip2:"Halb offen",revChip3:"Ganz enthüllt",
+revSub:"Hinter Glas bleibt ein Mechanismus stumm. In 3D öffnet er sich, zerlegt sich und erklärt sich selbst — ohne das Original je zu berühren. Ziehen Sie den Regler, um das Innere zu enthüllen.",
+revNote:"Explosionsansicht · Mechanische Uhr",revAlt:"Geschlossene mechanische Uhr in 3D, Zifferblatt sichtbar",
+revAfterT:"Das Innere,<br>enthüllt",revAfterD:"Feder, Räderwerk und Hemmung, ganz nah.",
+revBeforeT:"Das geschlossene<br>Exponat",revBeforeD:"Was Besucher hinter Glas sehen.",
+revHint:"Ziehen, um das Innere zu enthüllen →",revAria:"Mechanismus enthüllen: ziehen, um vom geschlossenen Exponat ins Innere zu gelangen",
 revFoot:"Aus unserem Film «Mechanische Uhr» — bei Ihrem Thema öffnet sich Ihr Exponat auf diese Weise.",
 filmsKicker:"Filmbeispiele",filmsTitle:"Sehen Sie selbst. Klarer<br>als jede <span class=\"serif-i\">Rede.</span>",
 filmsSub:"Sechs Filme, drei Welten. Wählen Sie eine Kategorie, tippen Sie auf einen Film und spielen Sie ihn mit Ton ab.",
@@ -993,7 +1035,7 @@ fmtAlt3:"Film zum Schiefen Turm von Pisa auf einer Ausstellungssäule",fmtQr:"Be
 fmt3R:"Vor Ort",fmt3T:"Säule & QR-Code",fmt3D:"Der Film neben dem Exponat: Besucher scannen, und das Exponat öffnet sich auf ihrem Handy.",
 fmtFoot:"Ein Film, drei Versionen — Sie produzieren nur einmal.",
 langKicker:"Mehrsprachig, muttersprachlich",langTitle:"Ihre Besucher sprechen<br>alle Sprachen.<br>Ihre Filme <span class=\"serif-i\">auch.</span>",
-langSub:"Jeder Film kann mit muttersprachlichem Voice-over und Untertiteln in allen benötigten Sprachen geliefert werden, ohne Einschränkung. Probieren Sie es aus:",
+langSub:"Jeder Film kann mit muttersprachlichem Voice-over und Untertiteln in allen benötigten Sprachen geliefert werden, ohne Einschränkung. Probieren Sie es unten aus.",
 langAlt:"3D-Film von Studio LS: der Gotthardtunnel unter den Alpen, mit Untertiteln",
 langFoot:"Eine Produktion, so viele Sprachversionen, wie Ihr Publikum braucht.",
 procKicker:"Ablauf",procTitle:"Vom Skript zum Film,<br>unter Ihren <span class=\"serif-i\">Augen.</span>",
@@ -1014,7 +1056,7 @@ tStep2T:"Einen 3D-Testfilm erhalten",tStep2D:"Ein kostenloses, massgeschneiderte
 tStep3T:"Nur weitermachen, wenn es passt",tStep3D:"Wenn der Film Ihren Erwartungen entspricht, besprechen wir eine monatliche Produktion, abgestimmt auf Ihren Zeitplan.",
 cfgTitle:"Testfilm zusammenstellen",cfgSub:"Vier Entscheidungen und Ihre E-Mail ist bereit. Nichts wird automatisch gesendet: Sie prüfen und senden aus Ihrem eigenen Postfach.",
 cfgF1:"1 · Ihre Institution",optMuseum:"Museum / Kulturerbe",optScience:"Wissenschaft / Technik",optWatch:"Uhrmacherei / Manufaktur",optB2b:"Ingenieurwesen / B2B",optOther:"Andere Institution",
-cfgF2:"2 · Exponat oder Thema",cfgPh:"Z. B.: unsere Dampflokomotive von 1912",
+cfgF2:"2 · Exponat oder Thema",cfgPh:"Z. B. Dampflok von 1912",
 cfgF3:"3 · Das Format",optVertical:"Hochformat 9:16",optHorizontal:"Querformat 16:9",optBoth:"Beide",optTbd:"Gemeinsam festlegen",
 cfgF4:"4 · Die Sprachen",optLangOther:"Andere",
 epHead:"Ihre E-Mail, bereit zum Senden",epTo:"An:",epSend:"In meinem Postfach öffnen",epCopy:"Oder E-Mail-Text kopieren",
@@ -1051,11 +1093,11 @@ heroAlt:"Film 3D Studio LS: un ponte strallato in costruzione in mare aperto, un
 heroPlay:"Riprodurre il film · 39 s",
 heroCap:"<b>Ponte in mare</b> — come si costruisce un ponte in mezzo all’oceano, segmento dopo segmento.",
 revKicker:"Il principio",revTitle:"Un oggetto chiuso<br>non racconta <span class=\"serif-i\">nulla.</span>",
-revSub:"Dietro una vetrina, un meccanismo resta muto. In 3D si apre, si smonta e si spiega — senza mai toccare l’originale. Trascinate:",
-revNote:"Vista esplosa · Orologio meccanico",revAlt:"Orologio meccanico in 3D, quadrante chiuso",
-revAfterT:"Ciò che mostra<br>il film",revAfterD:"La molla, il ruotismo e lo scappamento, in ordine.",
-revBeforeT:"Ciò che vede<br>il visitatore",revBeforeD:"Un oggetto chiuso, dietro una vetrina.",
-revChip1:"Chiuso",revChip2:"A metà",revChip3:"Interamente rivelato",
+revSub:"Dietro una vetrina, un meccanismo resta muto. In 3D si apre, si smonta e si spiega — senza mai toccare l’originale. Trascinate il cursore per rivelare l’interno.",
+revNote:"Vista esplosa · Orologio meccanico",revAlt:"Orologio meccanico chiuso in 3D, quadrante visibile",
+revAfterT:"L’interno,<br>rivelato",revAfterD:"Molla, ruotismo e scappamento, da vicino.",
+revBeforeT:"L’oggetto<br>chiuso",revBeforeD:"Ciò che vede il visitatore dietro la vetrina.",
+revHint:"Trascinate per rivelare l’interno →",revAria:"Rivelare il meccanismo: trascinate per passare dall’oggetto chiuso all’interno",
 revFoot:"Dal nostro film «Orologio meccanico» — sul vostro tema, è il vostro oggetto ad aprirsi così.",
 filmsKicker:"Esempi di film",filmsTitle:"Guardate. È più chiaro<br>di un <span class=\"serif-i\">discorso.</span>",
 filmsSub:"Sei film, tre universi. Scegliete una categoria, toccate un film, riproducetelo con l’audio.",
@@ -1078,8 +1120,8 @@ fmt2D:"Brevi film per i vostri schermi in sede, le presentazioni e i team B2B.",
 fmtAlt3:"Film della Torre di Pisa su un totem espositivo",fmtQr:"Il visitatore scansiona il codice accanto all’oggetto.",
 fmt3R:"In sede",fmt3T:"Totem & QR code",fmt3D:"Il film accanto all’oggetto: il visitatore scansiona e l’oggetto si apre sul suo telefono.",
 fmtFoot:"Un solo film, tre declinazioni — producete una volta sola.",
-langKicker:"Multilingue madrelingua",langTitle:"I vostri visitatori parlano<br>tutte le lingue.<br>Anche i vostri film<span class=\"serif-i\">.</span>",
-langSub:"Ogni film può essere consegnato con voce narrante e sottotitoli madrelingua in tutte le lingue necessarie, senza limiti. Provate:",
+langKicker:"Multilingue madrelingua",langTitle:"I vostri visitatori parlano<br>tutte le lingue.<br>I vostri film <span class=\"serif-i\">anche.</span>",
+langSub:"Ogni film può essere consegnato con voce narrante e sottotitoli madrelingua in tutte le lingue necessarie, senza limiti. Provate qui sotto.",
 langAlt:"Film 3D Studio LS: la galleria del Gottardo sotto le Alpi, con sottotitoli",
 langFoot:"Una sola produzione, tante versioni linguistiche quante ne richiede il vostro pubblico.",
 procKicker:"Processo",procTitle:"Dallo script al film,<br>sotto i vostri <span class=\"serif-i\">occhi.</span>",
@@ -1100,7 +1142,7 @@ tStep2T:"Ricevere una prova 3D",tStep2D:"Un video 3D su misura di 30–40 second
 tStep3T:"Proseguire solo se vi convince",tStep3D:"Se il film risponde alle vostre aspettative, valutiamo insieme una produzione mensile adatta al vostro calendario.",
 cfgTitle:"Preparate la vostra prova",cfgSub:"Quattro scelte e la vostra e-mail è pronta. Nulla viene inviato automaticamente: rileggete e inviate dalla vostra casella.",
 cfgF1:"1 · La vostra istituzione",optMuseum:"Museo / patrimonio",optScience:"Scienza / tecnica",optWatch:"Orologeria / manifattura",optB2b:"Ingegneria / B2B",optOther:"Altra istituzione",
-cfgF2:"2 · L’oggetto o il tema",cfgPh:"Es.: la nostra locomotiva a vapore del 1912",
+cfgF2:"2 · L’oggetto o il tema",cfgPh:"Es.: locomotiva a vapore del 1912",
 cfgF3:"3 · Il formato",optVertical:"Verticale 9:16",optHorizontal:"Orizzontale 16:9",optBoth:"Entrambi",optTbd:"Da definire insieme",
 cfgF4:"4 · Le lingue",optLangOther:"Altra/e",
 epHead:"La vostra e-mail, pronta da inviare",epTo:"A:",epSend:"Aprire nella mia casella",epCopy:"Oppure copiare il testo dell’e-mail",
@@ -1133,6 +1175,7 @@ document.querySelectorAll("[data-i18n-html]").forEach(function(el){frHtml[el.get
 document.querySelectorAll("[data-i18n-alt]").forEach(function(el){frAlt[el.getAttribute("data-i18n-alt")]=el.getAttribute("alt");});
 document.querySelectorAll("[data-i18n-ph]").forEach(function(el){frPh[el.getAttribute("data-i18n-ph")]=el.getAttribute("placeholder");});
 I18N.fr=Object.assign({},frText,frHtml,frAlt,frPh);
+I18N.fr.revAria="Révéler le mécanisme : glissez pour passer de la pièce fermée à l’intérieur";
 
 var META={
 fr:{title:"Studio LS — Films explicatifs 3D pour musées, science & B2B (Suisse)",desc:"Studio LS réalise des films et animations 3D courts et réalistes pour les musées, institutions culturelles, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe. Vidéos livrées dans toutes les langues. contact@studiols.ch"},
@@ -1367,6 +1410,16 @@ function applyLang(next){
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");
   });
+  var rr=document.getElementById("revealStage");
+  if(rr&&dict.revAria)rr.setAttribute("aria-label",dict.revAria);
+  document.querySelectorAll(".lang-pills .chip-btn").forEach(function(pill){
+    var on=pill.dataset.langcode===lang;
+    pill.setAttribute("aria-pressed",on?"true":"false");
+    if(on){
+      document.getElementById("subtitle").textContent=pill.dataset.sub;
+      document.getElementById("voiceLabel").textContent=pill.dataset.voice;
+    }
+  });
   renderFilmLabels();renderStage();renderEmail();
 }
 document.querySelectorAll(".lang-switch button").forEach(function(b){
@@ -1390,32 +1443,59 @@ window.addEventListener("scroll",function(){
 },{passive:true});
 onScroll();
 
-/* ================= Slider invisible → révélé ================= */
-var revealStage=document.getElementById("revealStage"),revealRange=document.getElementById("revealRange"),
-    revealChips=Array.prototype.slice.call(document.querySelectorAll(".reveal-controls .chip-btn"));
+/* ================= Slider pièce fermée → intérieur révélé ================= */
+var revealStage=document.getElementById("revealStage"),
+    revealTouched=false,revealDragging=false;
 function setReveal(value){
+  value=Math.max(0,Math.min(100,Math.round(value)));
   revealStage.style.setProperty("--pos",value+"%");
-  revealRange.value=value;
-  revealChips.forEach(function(chip){
-    chip.setAttribute("aria-pressed",Math.abs(parseInt(chip.dataset.pos,10)-value)<3?"true":"false");
-  });
+  revealStage.style.setProperty("--after-op",Math.max(.4,Math.min(1,value/38)));
+  revealStage.style.setProperty("--before-op",Math.max(.4,Math.min(1,(100-value)/38)));
+  revealStage.setAttribute("aria-valuenow",value);
 }
-revealRange.addEventListener("input",function(){setReveal(parseInt(revealRange.value,10));});
-revealChips.forEach(function(chip){
-  chip.addEventListener("click",function(){
-    var target=parseInt(chip.dataset.pos,10);
-    if(reduced){setReveal(target);return;}
-    var start=parseInt(revealRange.value,10),t0=null;
-    function step(ts){
-      if(!t0)t0=ts;
-      var k=Math.min((ts-t0)/650,1),eased=1-Math.pow(1-k,3);
-      setReveal(Math.round(start+(target-start)*eased));
-      if(k<1)window.requestAnimationFrame(step);
-    }
-    window.requestAnimationFrame(step);
-  });
+function revealFromPointer(e){
+  var r=revealStage.getBoundingClientRect();
+  setReveal(((e.clientX-r.left)/r.width)*100);
+}
+revealStage.addEventListener("pointerdown",function(e){
+  revealTouched=true;revealDragging=true;
+  revealStage.classList.add("touched");
+  if(revealStage.setPointerCapture){try{revealStage.setPointerCapture(e.pointerId);}catch(err){}}
+  revealFromPointer(e);
 });
-setReveal(50);
+revealStage.addEventListener("pointermove",function(e){
+  if(revealDragging)revealFromPointer(e);
+});
+function endRevealDrag(){revealDragging=false;}
+revealStage.addEventListener("pointerup",endRevealDrag);
+revealStage.addEventListener("pointercancel",endRevealDrag);
+revealStage.addEventListener("keydown",function(e){
+  var cur=parseInt(revealStage.getAttribute("aria-valuenow"),10),next=null;
+  if(e.key==="ArrowRight"||e.key==="ArrowUp")next=cur+5;
+  else if(e.key==="ArrowLeft"||e.key==="ArrowDown")next=cur-5;
+  else if(e.key==="Home")next=0;
+  else if(e.key==="End")next=100;
+  if(next!==null){e.preventDefault();revealTouched=true;revealStage.classList.add("touched");setReveal(next);}
+});
+setReveal(18);
+/* Petit aller-retour de démonstration quand le module devient visible */
+if(!reduced&&"IntersectionObserver" in window){
+  var revealSeen=false;
+  new IntersectionObserver(function(entries,obs){
+    if(revealSeen||!entries[0].isIntersecting)return;
+    revealSeen=true;obs.disconnect();
+    var t0=null;
+    function demo(ts){
+      if(revealTouched)return;
+      if(!t0)t0=ts;
+      var k=Math.min((ts-t0)/1700,1);
+      var wavePos=18+Math.sin(k*Math.PI)*34;
+      setReveal(wavePos);
+      if(k<1)window.requestAnimationFrame(demo);else setReveal(18);
+    }
+    window.setTimeout(function(){if(!revealTouched)window.requestAnimationFrame(demo);},450);
+  },{threshold:0.45}).observe(revealStage);
+}
 
 /* ================= Sous-titres multilingues ================= */
 var subtitle=document.getElementById("subtitle"),voiceLabel=document.getElementById("voiceLabel"),
