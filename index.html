@@ -47,6 +47,7 @@
     if(t.dataset)t.dataset.localFallback="1";
     if(t.tagName==="IMG")t.src=local(p);
     else if(t.tagName==="LINK")t.href=local(p);
+    else if(t.tagName==="SOURCE"){t.src=local(p);if(t.parentElement)t.parentElement.load();}
   },true);
   document.addEventListener("DOMContentLoaded",function(){
     document.querySelectorAll("video[poster]").forEach(function(v){
@@ -66,7 +67,7 @@
 {"@type":"VideoObject","position":1,"name":"Pont en mer — Comment construire un pont en pleine mer","description":"Film explicatif 3D réaliste montrant comment les ingénieurs bâtissent les fondations d’un pont en mer.","thumbnailUrl":"https://studiols.ch/sea-bridge-poster.jpg","contentUrl":"https://studiols.ch/sea-bridge-showcase.mp4","duration":"PT39S","uploadDate":"2026-12-22T00:00:00+01:00"},
 {"@type":"VideoObject","position":2,"name":"Tunnel du Gothard — Creuser 57 km sous les Alpes","description":"Film explicatif 3D réaliste sur le percement du tunnel de base du Saint-Gothard sous les Alpes suisses.","thumbnailUrl":"https://studiols.ch/gotthard-poster.jpg","contentUrl":"https://studiols.ch/gotthard-showcase.mp4","duration":"PT34S","uploadDate":"2026-12-22T00:00:00+01:00"},
 {"@type":"VideoObject","position":3,"name":"Phare en mer — Construire un phare face aux vagues","description":"Film explicatif 3D réaliste sur l’assemblage de blocs de granit imbriqués pour un phare en pleine mer.","thumbnailUrl":"https://studiols.ch/lighthouse-poster.jpg","contentUrl":"https://studiols.ch/lighthouse-showcase.mp4","duration":"PT35S","uploadDate":"2026-12-22T00:00:00+01:00"},
-{"@type":"VideoObject","position":4,"name":"Montre mécanique — Fonctionnement sans pile","description":"Film explicatif 3D réaliste révélant le ressort, le rouage et l’échappement d’une montre mécanique suisse.","thumbnailUrl":"https://studiols.ch/watch-poster.jpg","contentUrl":"https://studiols.ch/watch-showcase.mp4","duration":"PT35S","uploadDate":"2026-12-22T00:00:00+01:00"},
+{"@type":"VideoObject","position":4,"name":"Montre mécanique — Fonctionnement sans pile","description":"Film explicatif 3D réaliste révélant le ressort, le rouage et l’échappement d’une montre mécanique suisse.","thumbnailUrl":"https://studiols.ch/watch-poster.jpg","contentUrl":"https://studiols.ch/watch.mp4","duration":"PT41S","uploadDate":"2026-12-22T00:00:00+01:00"},
 {"@type":"VideoObject","position":5,"name":"Train à crémaillère 48 % — Ingénierie alpine suisse","description":"Film explicatif 3D réaliste sur la double crémaillère permettant à un train de gravir une pente de 48 %.","thumbnailUrl":"https://studiols.ch/rack-railway-poster.jpg","contentUrl":"https://studiols.ch/rack-railway-showcase.mp4","duration":"PT35S","uploadDate":"2026-12-22T00:00:00+01:00"},
 {"@type":"VideoObject","position":6,"name":"Tour de Pise — Stabilisation d’un monument historique","description":"Film explicatif 3D réaliste montrant comment les ingénieurs ont stabilisé la tour de Pise par extraction de sol.","thumbnailUrl":"https://studiols.ch/__cursor/assets/pisa-poster.jpg","contentUrl":"https://studiols.ch/__cursor/assets/pisa-showcase.mp4","duration":"PT35S","uploadDate":"2026-12-22T00:00:00+01:00"}
 ]}]}
@@ -498,8 +499,8 @@
   <div class="wrap">
     <div class="blueprint-note" aria-hidden="true"><span class="tick">+</span><span data-i18n="revNote">Vue éclatée · Montre mécanique</span><span class="tick">+</span></div>
     <div class="reveal-stage" id="revealStage" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Révéler le mécanisme : glissez pour passer de la pièce fermée à l’intérieur">
-      <img class="reveal-before" src="/assets/watch-reveal.jpg" alt="Montre mécanique fermée en 3D, cadran visible" data-i18n-alt="revAlt" loading="lazy" draggable="false">
-      <img class="reveal-after" src="/assets/watch-reveal-open.jpg" alt="" aria-hidden="true" loading="lazy" draggable="false">
+      <img class="reveal-before" src="/assets/watch-slider-closed.jpg" alt="Montre mécanique fermée en 3D, cadran visible" data-i18n-alt="revAlt" loading="lazy" draggable="false">
+      <img class="reveal-after" src="/assets/watch-slider-open.jpg" alt="" aria-hidden="true" loading="lazy" draggable="false">
       <div class="reveal-tag after">
         <div class="t" data-i18n-html="revAfterT">L’intérieur,<br>révélé</div>
         <div class="d" data-i18n="revAfterD">Ressort, rouage et échappement, dans le même cadran.</div>
@@ -670,7 +671,7 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual wire">
-          <img src="/assets/watch-reveal.jpg" alt="Modèle 3D d’une montre mécanique, en grille technique" data-i18n-alt="procAlt1" loading="lazy">
+          <img src="/assets/watch-slider-closed.jpg" alt="Modèle 3D d’une montre mécanique, en grille technique" data-i18n-alt="procAlt1" loading="lazy">
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step2N">Étape 2</div>
@@ -1203,7 +1204,7 @@ var FILMS=[
        de:"Ineinandergreifende Granitblöcke, zu einem Leuchtturm im Meer verbaut, gegen 30-m-Wellen.",
        it:"Blocchi di granito incastrati per costruire un faro in mare aperto, contro onde di 30 m."},
  caption:{fr:"Exemple 3 — Comment bâtir un phare face à des vagues de 30 m",en:"Example 3 — How engineers built a lighthouse in 30 m storm waves",de:"Beispiel 3 — Wie ein Leuchtturm gegen 30-m-Wellen gebaut wurde",it:"Esempio 3 — Come si costruisce un faro contro onde di 30 m"}},
-{id:"watch",cat:"horology",dur:"35 s",poster:"/watch-poster.jpg",src:"https://studiols.ch/watch-showcase.mp4",
+{id:"watch",cat:"horology",dur:"41 s",poster:"/watch-poster.jpg",src:"/watch.mp4",
  title:{fr:"Montre mécanique",en:"Mechanical Watch",de:"Mechanische Uhr",it:"Orologio meccanico"},
  desc:{fr:"Le calibre s’ouvre : le ressort, le rouage et l’échappement qui gardent l’heure exacte, sans pile.",
        en:"The calibre opens up: the spring, gear train and escapement that keep exact time, without a battery.",
