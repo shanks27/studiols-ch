@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Films et animations 3D courts et réalistes pour les musées, la science, l’ingénierie et les équipes B2B en Suisse et en Europe.">
 <meta name="twitter:image" content="https://studiols.ch/og-image.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/sea-bridge-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/bridge-vertical.jpg" fetchpriority="high">
 <script>
 /* Aperçu uniquement : sur studiols.ch, les chemins absolus sont utilisés tels quels.
    Hors studiols.ch, un asset absolu introuvable est remplacé par sa copie locale. */
@@ -121,7 +121,7 @@
 
   .hero{position:relative;background:var(--black);color:#f5f5f7;overflow:hidden}
   .hero-bg{position:absolute;inset:-8% 0;will-change:transform}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.42) saturate(1.05);animation:kenburns 28s ease-in-out infinite alternate}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 16%;filter:brightness(.42) saturate(1.05);animation:kenburns 28s ease-in-out infinite alternate}
   @keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.13) translateY(-1.5%)}}
   .hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.30) 100%),linear-gradient(to right,rgba(0,0,0,.72),transparent 68%)}
   .hero-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:84px 24px 54px;
@@ -137,7 +137,7 @@
   .hero-meta b{display:block;font-size:18px;color:#fff;letter-spacing:-.01em}
   .hero-film{justify-self:center;width:min(340px,78vw)}
   .hero-film .frame{position:relative;border-radius:40px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 40px 100px rgba(0,0,0,.65);background:#000;aspect-ratio:9/13.2}
-  .hero-film img{width:100%;height:100%;object-fit:cover;object-position:center 0%}
+  .hero-film img{width:100%;height:100%;object-fit:cover;object-position:42% 0%}
   .hero-film .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:78px;height:21px;border-radius:980px;background:#1d1d1f;z-index:2}
   .hero-play{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;
     background:rgba(0,0,0,.58);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:980px;
@@ -208,7 +208,7 @@
   .stage-info .meta span{border:1px solid rgba(255,255,255,.3);border-radius:980px;padding:8px 16px;font-size:14px;font-weight:600;color:#e8e8ed}
   .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
   .thumb{border:3px solid transparent;border-radius:20px;overflow:hidden;padding:0;background:#111;text-align:left;position:relative;min-height:44px;transition:border-color .2s ease}
-  .thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 8%;opacity:.85;transition:opacity .2s ease,transform .4s ease}
+  .thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 0%;opacity:.85;transition:opacity .2s ease,transform .4s ease}
   .thumb:hover img{opacity:1;transform:scale(1.04)}
   .thumb[aria-pressed="true"]{border-color:var(--bronze-light)}
   .thumb[aria-pressed="true"] img{opacity:1}
@@ -226,7 +226,7 @@
   .points li::before{content:"✓";flex:0 0 30px;height:30px;border-radius:50%;background:rgba(216,171,94,.16);color:var(--bronze-light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin-top:1px}
   .points b{color:#fff}
   .split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.55)}
-  .split figure img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 24%}
+  .split figure img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 14%}
   .split figcaption{background:#161617;color:#a1a1a6;font-size:14px;line-height:1.5;padding:16px 22px}
 
   .formats-stage{display:grid;grid-template-columns:240px 1fr 240px;gap:36px;align-items:stretch;
@@ -240,12 +240,12 @@
   .device .cap h3{margin:4px 0 0;font-size:17px;font-weight:700;line-height:1.3}
   .device .cap p{margin:8px auto 0;color:var(--grey);font-size:15px;line-height:1.5;max-width:320px;font-weight:500;min-height:68px}
   .phone{width:188px;margin:0 auto;border-radius:36px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);position:relative;background:#000}
-  .phone img{width:100%;aspect-ratio:8/11;object-fit:contain;object-position:center;background:#000}
+  .phone img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:38% center;background:#000}
   .phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:980px;background:#1d1d1f}
   .screen{width:100%;border-radius:18px;overflow:hidden;border:10px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.28);background:#000}
-  .screen img{width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#000}
+  .screen img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#000}
   .totem{width:188px;margin:0 auto;background:#1d1d1f;border-radius:20px;padding:12px 12px 18px;box-shadow:0 26px 60px rgba(0,0,0,.28)}
-  .totem img{width:100%;aspect-ratio:144/197;object-fit:contain;object-position:center;border-radius:10px;background:#000}
+  .totem img{width:100%;aspect-ratio:144/183;object-fit:cover;object-position:42% center;border-radius:10px;background:#000}
   .totem .qr-card{background:#fff;border-radius:14px;padding:9px;margin:13px auto 0;width:114px}
   .totem .qr-card img{width:100%;height:auto;aspect-ratio:1;border-radius:6px}
   .totem .qr-label{color:#e8e8ed;font-size:13px;font-weight:600;margin-top:12px;line-height:1.45;padding:0 6px}
@@ -477,7 +477,7 @@
 <main id="contenu">
 <header class="hero" id="haut">
   <div class="hero-bg" id="heroBg" aria-hidden="true">
-    <img src="/sea-bridge-poster.jpg" alt="" fetchpriority="high">
+    <img src="/assets/bridge-vertical.jpg" alt="" fetchpriority="high">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in">
@@ -498,7 +498,7 @@
     </div>
     <figure class="hero-film">
       <div class="frame">
-        <img src="/sea-bridge-poster.jpg" alt="Film 3D Studio LS : un pont à haubans en construction en pleine mer, une grue flottante soulève un segment du tablier" data-i18n-alt="heroAlt">
+        <img src="/assets/bridge-vertical.jpg" alt="Film 3D Studio LS : un pont à haubans en construction en pleine mer, une grue flottante soulève un segment du tablier" data-i18n-alt="heroAlt">
         <span class="notch" aria-hidden="true"></span>
         <a class="hero-play" href="#films"><span class="disc" aria-hidden="true">▶</span><span data-i18n="heroPlay">Lire le film · 39 s</span></a>
       </div>
@@ -598,7 +598,7 @@
   <div class="sec-head">
     <p class="kicker" data-i18n="fmtKicker">Formats &amp; savoir-faire</p>
     <h2 data-i18n-html="fmtTitle">Un film. <span class="serif-i">Tous</span> vos écrans.</h2>
-    <p data-i18n="fmtSub">Une production pensée pour l’institution et ses publics : le même sujet, décliné pour le téléphone de vos visiteurs, l’écran de votre hall et la plaque à côté de la pièce.</p>
+    <p data-i18n="fmtSub">Une production pensée pour l’institution et ses publics : le même film, décliné pour le téléphone de vos visiteurs, l’écran de votre hall et la plaque à côté de la pièce.</p>
   </div>
   <div class="wrap">
     <div class="formats-stage">
@@ -630,8 +630,8 @@
       <div class="device">
         <div class="device-visual">
           <div class="totem">
-            <img src="/assets/lighthouse-totem.jpg" alt="Film du phare en mer sur un totem d’exposition, avec QR code vers la vidéo" data-i18n-alt="fmtAlt3" loading="lazy">
-            <div class="qr-card"><img src="/qr-lighthouse.png" alt="QR code vers la vidéo du phare en mer" width="490" height="490" loading="lazy"></div>
+            <img src="/assets/bridge-vertical.jpg" alt="Film du pont en pleine mer sur un totem d’exposition, avec QR code vers la vidéo" data-i18n-alt="fmtAlt3" loading="lazy">
+            <div class="qr-card"><img src="/assets/qr-bridge.png" alt="QR code vers la vidéo du pont en pleine mer" width="490" height="490" loading="lazy"></div>
             <div class="qr-label"><span data-i18n="fmtQr">Le visiteur scanne le code placé à côté de la pièce.</span></div>
           </div>
         </div>
@@ -966,12 +966,12 @@ prec3:"<b>A clear story</b> for your visitors, international audiences and trave
 precAlt:"Studio LS 3D film: an offshore lighthouse facing the waves",
 precCap:"“Offshore Lighthouse” — building a lighthouse against 30 m waves, granite block after granite block.",
 fmtKicker:"Formats & capabilities",fmtTitle:"One film. <span class=\"serif-i\">Every</span> screen.",
-fmtSub:"A production designed for the institution and its audiences: the same subject, adapted for your visitors’ phones, your hall screen and the plaque beside the piece.",
+fmtSub:"A production designed for the institution and its audiences: the same film, adapted for your visitors’ phones, your hall screen and the plaque beside the piece.",
 fmtAlt1:"Vertical 9:16 sea-bridge film on a phone",fmt1T:"Vertical · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok and QR codes — where your future visitors discover your collection.",
 fmtAlt2:"Horizontal 16:9 sea-bridge capsule: a floating crane placing a deck segment",fmt2T:"Horizontal · 1 min 30 – 2 min 30",
 fmt2D:"Capsules for your on-site screens, presentations and B2B teams.",
-fmtAlt3:"Offshore lighthouse film on an exhibition totem, with a QR code to the video",fmtQr:"Visitors scan the code placed beside the piece.",
+fmtAlt3:"Sea-bridge film on an exhibition totem, with a QR code to the video",fmtQr:"Visitors scan the code placed beside the piece.",
 fmt3R:"On site",fmt3T:"Totem & QR code",fmt3D:"The film beside the piece: visitors scan, and the piece opens on their phone.",
 fmtFoot:"One film, three versions — you only produce once.",
 langKicker:"Native multilingual",langTitle:"Your visitors speak<br>every language.<br>Your films <span class=\"serif-i\">do too.</span>",
@@ -1052,12 +1052,12 @@ prec3:"<b>Eine klare Erzählung</b> für Ihre Besucher, Ihr internationales Publ
 precAlt:"3D-Film von Studio LS: ein Leuchtturm im Meer gegen die Wellen",
 precCap:"«Leuchtturm im Meer» — ein Leuchtturm gegen 30-m-Wellen, Granitblock für Granitblock.",
 fmtKicker:"Formate & Leistungen",fmtTitle:"Ein Film. <span class=\"serif-i\">Alle</span> Ihre Bildschirme.",
-fmtSub:"Eine Produktion für die Institution und ihr Publikum: dasselbe Thema, angepasst für die Handys Ihrer Besucher, den Bildschirm in Ihrer Halle und die Tafel neben dem Exponat.",
+fmtSub:"Eine Produktion für die Institution und ihr Publikum: derselbe Film, angepasst für die Handys Ihrer Besucher, den Bildschirm in Ihrer Halle und die Tafel neben dem Exponat.",
 fmtAlt1:"Vertikaler 9:16-Film der Meeresbrücke auf einem Handy",fmt1T:"Hochformat · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok und QR-Codes — dort, wo Ihre künftigen Besucher Ihre Sammlung entdecken.",
 fmtAlt2:"Horizontaler 16:9-Kurzfilm zur Meeresbrücke: ein Schwimmkran setzt ein Fahrbahnsegment ein",fmt2T:"Querformat · 1:30–2:30 Min.",
 fmt2D:"Kurzfilme für Ihre Bildschirme vor Ort, Präsentationen und B2B-Teams.",
-fmtAlt3:"Film zum Leuchtturm im Meer auf einer Ausstellungssäule, mit QR-Code zum Video",fmtQr:"Besucher scannen den Code neben dem Exponat.",
+fmtAlt3:"Film zur Brücke im Meer auf einer Ausstellungssäule, mit QR-Code zum Video",fmtQr:"Besucher scannen den Code neben dem Exponat.",
 fmt3R:"Vor Ort",fmt3T:"Säule & QR-Code",fmt3D:"Der Film neben dem Exponat: Besucher scannen, und das Exponat öffnet sich auf ihrem Handy.",
 fmtFoot:"Ein Film, drei Versionen — Sie produzieren nur einmal.",
 langKicker:"Mehrsprachig, muttersprachlich",langTitle:"Ihre Besucher sprechen<br>alle Sprachen.<br>Ihre Filme <span class=\"serif-i\">auch.</span>",
@@ -1138,12 +1138,12 @@ prec3:"<b>Un racconto chiaro</b> per i vostri visitatori, il pubblico internazio
 precAlt:"Film 3D Studio LS: un faro in mare contro le onde",
 precCap:"«Faro in mare» — costruire un faro contro onde di 30 m, blocco di granito dopo blocco di granito.",
 fmtKicker:"Formati & competenze",fmtTitle:"Un film. <span class=\"serif-i\">Tutti</span> i vostri schermi.",
-fmtSub:"Una produzione pensata per l’istituzione e il suo pubblico: lo stesso tema, declinato per il telefono dei visitatori, lo schermo della vostra hall e la targa accanto all’oggetto.",
+fmtSub:"Una produzione pensata per l’istituzione e il suo pubblico: lo stesso film, declinato per il telefono dei visitatori, lo schermo della vostra hall e la targa accanto all’oggetto.",
 fmtAlt1:"Film verticale 9:16 del ponte in mare su un telefono",fmt1T:"Verticale · 30–60 s",
 fmt1D:"Reels, Shorts, TikTok e QR code — dove i vostri futuri visitatori scoprono la vostra collezione.",
 fmtAlt2:"Breve film orizzontale 16:9 del ponte in mare: una gru galleggiante posa un segmento dell’impalcato",fmt2T:"Orizzontale · 1 min 30 – 2 min 30",
 fmt2D:"Brevi film per i vostri schermi in sede, le presentazioni e i team B2B.",
-fmtAlt3:"Film del faro in mare su un totem espositivo, con codice QR verso il video",fmtQr:"Il visitatore scansiona il codice accanto all’oggetto.",
+fmtAlt3:"Film del ponte in mare su un totem espositivo, con codice QR verso il video",fmtQr:"Il visitatore scansiona il codice accanto all’oggetto.",
 fmt3R:"In sede",fmt3T:"Totem & QR code",fmt3D:"Il film accanto all’oggetto: il visitatore scansiona e l’oggetto si apre sul suo telefono.",
 fmtFoot:"Un solo film, tre declinazioni — producete una volta sola.",
 langKicker:"Multilingue madrelingua",langTitle:"I vostri visitatori parlano<br>tutte le lingue.<br>I vostri film <span class=\"serif-i\">anche.</span>",
