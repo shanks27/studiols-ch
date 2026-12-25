@@ -160,6 +160,7 @@
   .blueprint-note::before,.blueprint-note::after{content:"";height:1px;background:var(--line);flex:1}
   .blueprint-note .tick{color:#a97c3f}
   .stage-note{text-align:center;color:var(--grey);font-size:14px;margin-top:20px;line-height:1.55}
+  .credit-note{text-align:center;color:#86868b;font-size:12.5px;margin:8px auto 0;line-height:1.5;max-width:560px;padding:0 8px}
   .chip-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:980px;padding:11px 22px;font-size:16px;font-weight:600;min-height:46px;transition:all .2s ease}
   .chip-btn:hover{border-color:var(--ink)}
   .chip-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -499,7 +500,7 @@
   <div class="wrap">
     <div class="blueprint-note" aria-hidden="true"><span class="tick">+</span><span data-i18n="revNote">Vue éclatée · Montre mécanique</span><span class="tick">+</span></div>
     <div class="reveal-stage" id="revealStage" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Révéler le mécanisme : glissez pour passer de la pièce fermée à l’intérieur">
-      <img class="reveal-before" src="/assets/watch-slider-closed.jpg" alt="Montre mécanique fermée en 3D, cadran visible" data-i18n-alt="revAlt" loading="lazy" draggable="false">
+      <img class="reveal-before" src="/assets/watch-slider-closed.jpg" alt="Rolex Submariner officielle, cadran fermé" data-i18n-alt="revAlt" loading="lazy" draggable="false">
       <img class="reveal-after" src="/assets/watch-slider-open.jpg" alt="" aria-hidden="true" loading="lazy" draggable="false">
       <div class="reveal-tag after">
         <div class="t" data-i18n-html="revAfterT">L’intérieur,<br>révélé</div>
@@ -513,7 +514,8 @@
       <div class="reveal-handle" aria-hidden="true">‹›</div>
       <div class="reveal-hint" data-i18n="revHint">Glissez pour révéler l’intérieur →</div>
     </div>
-    <p class="stage-note" data-i18n="revFoot">Extrait de notre film « Montre mécanique » — sur votre sujet, c’est votre pièce qui s’ouvre ainsi.</p>
+    <p class="stage-note" data-i18n="revFoot">La pièce réelle, puis son intérieur révélé en 3D — sur votre sujet, c’est votre pièce qui s’ouvre ainsi.</p>
+    <p class="credit-note" data-i18n="revCredit">Exemple : Rolex Submariner 124060 — image officielle Rolex, utilisée à titre d’illustration.</p>
   </div>
 </section>
 
@@ -671,7 +673,7 @@
       <div class="process-arrow" aria-hidden="true">→</div>
       <article class="process-card">
         <div class="process-visual wire">
-          <img src="/assets/watch-slider-closed.jpg" alt="Modèle 3D d’une montre mécanique, en grille technique" data-i18n-alt="procAlt1" loading="lazy">
+          <img src="/assets/watch-slider-closed.jpg" alt="Montre mécanique en grille technique" data-i18n-alt="procAlt1" loading="lazy">
         </div>
         <div class="process-body">
           <div class="step-n" data-i18n="step2N">Étape 2</div>
@@ -878,7 +880,7 @@
     <div class="legal">
       <div>
         <h3 data-i18n="legalT">Mentions légales</h3>
-        <p data-i18n="legalD">Studio LS, Suisse. Contact : contact@studiols.ch. Les films et visuels présentés sur ce site sont la propriété de Studio LS ; toute réutilisation nécessite une autorisation écrite préalable.</p>
+        <p data-i18n="legalD">Studio LS, Suisse. Contact : contact@studiols.ch. Les films et visuels présentés sur ce site sont la propriété de Studio LS, sauf mention contraire (image officielle Rolex utilisée à titre d’illustration) ; toute réutilisation nécessite une autorisation écrite préalable.</p>
       </div>
       <div>
         <h3 data-i18n="privacyT">Confidentialité</h3>
@@ -917,11 +919,11 @@ heroPlay:"Play the film · 39 s",
 heroCap:"<b>Sea bridge</b> — how to build a bridge in the middle of the ocean, segment by segment.",
 revKicker:"The principle",revTitle:"A closed object<br>says <span class=\"serif-i\">nothing.</span>",
 revSub:"Behind glass, a mechanism stays silent. In 3D, it opens, comes apart and explains itself — without ever touching the original. Drag the slider to reveal the inside.",
-revNote:"Exploded view · Mechanical watch",revAlt:"Closed mechanical watch in 3D, dial visible",
+revNote:"Exploded view · Mechanical watch",revAlt:"Official Rolex Submariner, closed dial",
 revAfterT:"The inside,<br>revealed",revAfterD:"Spring, gear train and escapement, inside the same dial.",
 revBeforeT:"The closed<br>piece",revBeforeD:"What visitors see behind glass.",
 revHint:"Drag to reveal the inside →",revAria:"Reveal the mechanism: drag to go from the closed piece to the inside view",
-revFoot:"From our film “Mechanical Watch” — on your subject, it is your piece that opens like this.",
+revFoot:"The real piece, then its interior revealed in 3D — on your subject, it is your piece that opens like this.",revCredit:"Example: Rolex Submariner 124060 — official Rolex image, used for illustration purposes.",
 filmsKicker:"Film examples",filmsTitle:"Watch. It is clearer<br>than a <span class=\"serif-i\">speech.</span>",
 filmsSub:"Six films, three worlds. Pick a category, tap a film, play it with sound.",
 catAll:"All films",catEng:"Engineering & Construction",catHor:"Horology & Transport",catHer:"Heritage & History",
@@ -953,7 +955,7 @@ procScene:"Scene 1 · Hook",procVo:"“This bridge was not built on the sea. It 
 procNote:"Script reviewed and validated with your team before production.",
 step1N:"Step 1",step2N:"Step 2",step3N:"Step 3",
 proc1T:"The script",proc1D:"A short, accurate story, written to be understood in under a minute.",
-procAlt1:"3D model of a mechanical watch, technical grid",
+procAlt1:"Mechanical watch with technical grid",
 proc2T:"The 3D model",proc2D:"Your piece or structure rebuilt in 3D, visual details checked one by one.",
 procAlt2:"Final film: a rack railway climbing a 48% slope",
 proc3T:"The final film",proc3D:"Voice-over, subtitles, 9:16 and 16:9 formats — ready for your screens and social channels.",
@@ -986,7 +988,7 @@ contactSub:"Write directly, with no form. A short message is enough to propose a
 contactCta:"Set up my free trial",contactCopy:"Copy contact@studiols.ch",
 footDesc:"Short, realistic 3D films and animations for museums, cultural institutions, science, engineering, horology and B2B teams, in Switzerland and Europe.",
 footNavT:"Navigation",footBase:"Based in Switzerland",footLang:"Français · English · Deutsch · Italiano",
-legalT:"Legal notice",legalD:"Studio LS, Switzerland. Contact: contact@studiols.ch. The films and visuals shown on this site are the property of Studio LS; any reuse requires prior written permission.",
+legalT:"Legal notice",legalD:"Studio LS, Switzerland. Contact: contact@studiols.ch. The films and visuals shown on this site are the property of Studio LS, unless otherwise stated (official Rolex image used for illustration purposes); any reuse requires prior written permission.",
 privacyT:"Privacy",privacyD:"This site sets no tracking cookies and collects no data through a form. If you write to us, your address and message are used only to reply to you.",
 footNote:"3D explainer films — museums, science, engineering, horology, B2B"
 },
@@ -1003,11 +1005,11 @@ heroPlay:"Film abspielen · 39 s",
 heroCap:"<b>Brücke im Meer</b> — wie eine Brücke mitten im Ozean gebaut wird, Segment für Segment.",
 revKicker:"Das Prinzip",revTitle:"Ein geschlossenes Exponat<br>erzählt <span class=\"serif-i\">nichts.</span>",
 revSub:"Hinter Glas bleibt ein Mechanismus stumm. In 3D öffnet er sich, zerlegt sich und erklärt sich selbst — ohne das Original je zu berühren. Ziehen Sie den Regler, um das Innere zu enthüllen.",
-revNote:"Explosionsansicht · Mechanische Uhr",revAlt:"Geschlossene mechanische Uhr in 3D, Zifferblatt sichtbar",
+revNote:"Explosionsansicht · Mechanische Uhr",revAlt:"Offizielle Rolex Submariner, geschlossenes Zifferblatt",
 revAfterT:"Das Innere,<br>enthüllt",revAfterD:"Feder, Räderwerk und Hemmung, im selben Zifferblatt.",
 revBeforeT:"Das geschlossene<br>Exponat",revBeforeD:"Was Besucher hinter Glas sehen.",
 revHint:"Ziehen, um das Innere zu enthüllen →",revAria:"Mechanismus enthüllen: ziehen, um vom geschlossenen Exponat ins Innere zu gelangen",
-revFoot:"Aus unserem Film «Mechanische Uhr» — bei Ihrem Thema öffnet sich Ihr Exponat auf diese Weise.",
+revFoot:"Das echte Stück, dann sein in 3D enthülltes Inneres — bei Ihrem Thema öffnet sich Ihr Exponat auf diese Weise.",revCredit:"Beispiel: Rolex Submariner 124060 — offizielles Rolex-Bild, zu Illustrationszwecken verwendet.",
 filmsKicker:"Filmbeispiele",filmsTitle:"Sehen Sie selbst. Klarer<br>als jede <span class=\"serif-i\">Rede.</span>",
 filmsSub:"Sechs Filme, drei Welten. Wählen Sie eine Kategorie, tippen Sie auf einen Film und spielen Sie ihn mit Ton ab.",
 catAll:"Alle Filme",catEng:"Ingenieurwesen & Bau",catHor:"Uhrmacherei & Verkehr",catHer:"Kulturerbe & Geschichte",
@@ -1039,7 +1041,7 @@ procScene:"Szene 1 · Einstieg",procVo:"«Diese Brücke wurde nicht auf dem Meer
 procNote:"Skript vor der Produktion mit Ihrem Team geprüft und freigegeben.",
 step1N:"Schritt 1",step2N:"Schritt 2",step3N:"Schritt 3",
 proc1T:"Das Skript",proc1D:"Eine kurze, genaue Erzählung, geschrieben, um in unter einer Minute verstanden zu werden.",
-procAlt1:"3D-Modell einer mechanischen Uhr, technisches Raster",
+procAlt1:"Mechanische Uhr mit technischem Raster",
 proc2T:"Das 3D-Modell",proc2D:"Ihr Exponat oder Bauwerk in 3D nachgebaut, visuelle Details einzeln geprüft.",
 procAlt2:"Finaler Film: eine Zahnradbahn erklimmt eine 48-%-Steigung",
 proc3T:"Der finale Film",proc3D:"Voice-over, Untertitel, Formate 9:16 und 16:9 — bereit für Ihre Bildschirme und Kanäle.",
@@ -1072,7 +1074,7 @@ contactSub:"Direkt schreiben, ohne Formular. Eine kurze Nachricht genügt, um ei
 contactCta:"Kostenlosen Testfilm zusammenstellen",contactCopy:"contact@studiols.ch kopieren",
 footDesc:"Kurze, realistische 3D-Filme und Animationen für Museen, Kulturinstitutionen, Wissenschaft, Technik, Uhrmacherei und B2B-Teams, in der Schweiz und Europa.",
 footNavT:"Navigation",footBase:"Mit Sitz in der Schweiz",footLang:"Français · English · Deutsch · Italiano",
-legalT:"Impressum",legalD:"Studio LS, Schweiz. Kontakt: contact@studiols.ch. Die auf dieser Website gezeigten Filme und Bilder sind Eigentum von Studio LS; jede Wiederverwendung erfordert eine vorherige schriftliche Genehmigung.",
+legalT:"Impressum",legalD:"Studio LS, Schweiz. Kontakt: contact@studiols.ch. Die auf dieser Website gezeigten Filme und Bilder sind Eigentum von Studio LS, sofern nicht anders angegeben (offizielles Rolex-Bild, zu Illustrationszwecken verwendet); jede Wiederverwendung erfordert eine vorherige schriftliche Genehmigung.",
 privacyT:"Datenschutz",privacyD:"Diese Website setzt keine Tracking-Cookies und erhebt keine Daten über ein Formular. Wenn Sie uns schreiben, werden Ihre Adresse und Nachricht nur zur Beantwortung verwendet.",
 footNote:"3D-Erklärfilme — Museen, Wissenschaft, Technik, Uhrmacherei, B2B"
 },
@@ -1089,11 +1091,11 @@ heroPlay:"Riprodurre il film · 39 s",
 heroCap:"<b>Ponte in mare</b> — come si costruisce un ponte in mezzo all’oceano, segmento dopo segmento.",
 revKicker:"Il principio",revTitle:"Un oggetto chiuso<br>non racconta <span class=\"serif-i\">nulla.</span>",
 revSub:"Dietro una vetrina, un meccanismo resta muto. In 3D si apre, si smonta e si spiega — senza mai toccare l’originale. Trascinate il cursore per rivelare l’interno.",
-revNote:"Vista esplosa · Orologio meccanico",revAlt:"Orologio meccanico chiuso in 3D, quadrante visibile",
+revNote:"Vista esplosa · Orologio meccanico",revAlt:"Rolex Submariner ufficiale, quadrante chiuso",
 revAfterT:"L’interno,<br>rivelato",revAfterD:"Molla, ruotismo e scappamento, nello stesso quadrante.",
 revBeforeT:"L’oggetto<br>chiuso",revBeforeD:"Ciò che vede il visitatore dietro la vetrina.",
 revHint:"Trascinate per rivelare l’interno →",revAria:"Rivelare il meccanismo: trascinate per passare dall’oggetto chiuso all’interno",
-revFoot:"Dal nostro film «Orologio meccanico» — sul vostro tema, è il vostro oggetto ad aprirsi così.",
+revFoot:"L’oggetto reale, poi il suo interno rivelato in 3D — sul vostro tema, è il vostro oggetto ad aprirsi così.",revCredit:"Esempio: Rolex Submariner 124060 — immagine ufficiale Rolex, utilizzata a scopo illustrativo.",
 filmsKicker:"Esempi di film",filmsTitle:"Guardate. È più chiaro<br>di un <span class=\"serif-i\">discorso.</span>",
 filmsSub:"Sei film, tre universi. Scegliete una categoria, toccate un film, riproducetelo con l’audio.",
 catAll:"Tutti i film",catEng:"Ingegneria & Costruzioni",catHor:"Orologeria & Trasporti",catHer:"Patrimonio & Storia",
@@ -1125,7 +1127,7 @@ procScene:"Scena 1 · Apertura",procVo:"«Questo ponte non è stato costruito su
 procNote:"Script riletto e validato con il vostro team prima della produzione.",
 step1N:"Passaggio 1",step2N:"Passaggio 2",step3N:"Passaggio 3",
 proc1T:"Lo script",proc1D:"Un racconto breve ed esatto, scritto per essere capito in meno di un minuto.",
-procAlt1:"Modello 3D di un orologio meccanico, griglia tecnica",
+procAlt1:"Orologio meccanico con griglia tecnica",
 proc2T:"Il modello 3D",proc2D:"Il vostro oggetto o la vostra opera ricostruiti in 3D, dettagli visivi verificati uno a uno.",
 procAlt2:"Film finale: un treno a cremagliera sale una pendenza del 48 %",
 proc3T:"Il film finale",proc3D:"Voce narrante, sottotitoli, formati 9:16 e 16:9 — pronto per i vostri schermi e canali social.",
@@ -1158,7 +1160,7 @@ contactSub:"Scrivete direttamente, senza moduli. Un breve messaggio è sufficien
 contactCta:"Preparare la mia prova gratuita",contactCopy:"Copiare contact@studiols.ch",
 footDesc:"Film e animazioni 3D brevi e realistici per musei, istituzioni culturali, scienza, ingegneria, orologeria e team B2B, in Svizzera e in Europa.",
 footNavT:"Navigazione",footBase:"Con sede in Svizzera",footLang:"Français · English · Deutsch · Italiano",
-legalT:"Note legali",legalD:"Studio LS, Svizzera. Contatto: contact@studiols.ch. I film e le immagini presentati su questo sito sono di proprietà di Studio LS; ogni riutilizzo richiede un’autorizzazione scritta preventiva.",
+legalT:"Note legali",legalD:"Studio LS, Svizzera. Contatto: contact@studiols.ch. I film e le immagini presentati su questo sito sono di proprietà di Studio LS, salvo diversa indicazione (immagine ufficiale Rolex utilizzata a scopo illustrativo); ogni riutilizzo richiede un’autorizzazione scritta preventiva.",
 privacyT:"Privacy",privacyD:"Questo sito non installa cookie di tracciamento e non raccoglie dati tramite moduli. Se ci scrivete, il vostro indirizzo e messaggio vengono usati solo per rispondervi.",
 footNote:"Film esplicativi 3D — musei, scienza, ingegneria, orologeria, B2B"
 }};
