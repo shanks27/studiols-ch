@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="de_CH">
 <meta property="og:locale:alternate" content="it_CH">
 <meta property="og:title" content="Studio LS — Films explicatifs 3D pour musées, science &amp; B2B">
-<meta property="og:description" content="Films et animations 3D courts et réalistes pour les musées, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe. Essai 3D gratuit de 30 à 40 secondes.">
+<meta property="og:description" content="Films et animations 3D courts et réalistes pour les musées, la science, l’ingénierie, l’horlogerie et les équipes B2B en Suisse et en Europe. Essai 3D gratuit de 30 à 45 secondes.">
 <meta property="og:image" content="https://studiols.ch/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -201,6 +201,8 @@
   .play-overlay .disc{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:5px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .2s ease,background .2s ease}
   .play-overlay:hover .disc{transform:scale(1.07);background:var(--bronze-light)}
   .player.playing .play-overlay{display:none}
+  .player.wide{aspect-ratio:16/9;max-height:none}
+  .fmt-badge{position:absolute;top:14px;left:14px;z-index:3;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:980px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.02em;pointer-events:none}
   .stage-info .cat{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e8c07a}
   .stage-info h3{margin:10px 0 0;font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.06}
   .stage-info .desc{margin:18px 0 0;font-size:18px;line-height:1.58;color:#d6d6da;max-width:480px}
@@ -379,6 +381,7 @@
     .hero-film{order:2}
     .stage{grid-template-columns:1fr;gap:36px}
     .player{max-width:400px}
+    .player.wide{max-width:100%}
     .stage-info{text-align:center}
     .stage-info .desc{margin-left:auto;margin-right:auto}
     .stage-info .meta{justify-content:center}
@@ -490,7 +493,7 @@
         <a class="btn light-ghost" href="#films" data-i18n="heroCta2">▶ Voir les films</a>
       </div>
       <div class="hero-meta">
-        <div><b data-i18n="hm1b">30–40 s offertes</b><span data-i18n="hm1">sur votre pièce, sans engagement</span></div>
+        <div><b data-i18n="hm1b">30–45 s offertes</b><span data-i18n="hm1">sur votre pièce, sans engagement</span></div>
         <div><b>9:16 + 16:9</b><span data-i18n="hm2">réseaux, QR codes, écrans sur site</span></div>
         <div><b data-i18n="hm3b">Toutes langues</b><span data-i18n="hm3">voix off et sous-titres natifs</span></div>
         <div><b data-i18n="hm4b">Validé avec vous</b><span data-i18n="hm4">script et détails relus par votre équipe</span></div>
@@ -550,7 +553,7 @@
     </div>
     <div class="stage">
       <div class="player" id="player">
-        <video id="showcaseVideo" playsinline webkit-playsinline controls preload="none"
+        <video id="showcaseVideo" playsinline webkit-playsinline preload="none"
           poster="/sea-bridge-poster.jpg" width="720" height="1280"
           aria-label="Exemple 1 — Comment construire un pont en pleine mer">
           <source id="videoSource" src="https://studiols.ch/sea-bridge-showcase.mp4" type="video/mp4">
@@ -558,6 +561,7 @@
         <button class="play-overlay" type="button" id="playOverlay" aria-label="Lire la vidéo">
           <span class="disc" aria-hidden="true">▶</span>
         </button>
+        <span class="fmt-badge" id="fmtBadge" hidden>16:9 · Écran sur site</span>
       </div>
       <div class="stage-info" aria-live="polite">
         <div class="cat" id="stageCat">Ingénierie &amp; Construction</div>
@@ -565,7 +569,7 @@
         <p class="desc" id="stageDesc">Comment les ingénieurs bâtissent les fondations d’un pont en mer, segment par segment, au milieu de l’océan.</p>
         <div class="meta">
           <span id="stageDur">39 s</span>
-          <span>9:16</span>
+          <span id="stageFmt">9:16</span>
           <span data-i18n="stageMetaLang">Voix off + sous-titres</span>
         </div>
       </div>
@@ -737,7 +741,7 @@
   <div class="trial-head">
     <p class="price" data-i18n="trialKicker">Essai offert · Sans engagement</p>
     <h2 data-i18n-html="trialTitle">Voyez votre pièce<br>en 3D. <span class="serif-i">Gratuitement.</span></h2>
-    <p class="sub" data-i18n="trialSub">Pas un devis. Pas une promesse. Un vrai film de 30 à 40 secondes, sur votre sujet, à montrer à votre équipe.</p>
+    <p class="sub" data-i18n="trialSub">Pas un devis. Pas une promesse. Un vrai film de 30 à 45 secondes, sur votre sujet, à montrer à votre équipe.</p>
   </div>
   <div class="wrap">
     <div class="steps">
@@ -749,7 +753,7 @@
       <div class="step">
         <div class="n">2</div>
         <h3 data-i18n="tStep2T">Recevoir un essai 3D</h3>
-        <p data-i18n="tStep2D">Une vidéo 3D sur mesure de 30 à 40 secondes, offerte, pour évaluer le style avec votre équipe.</p>
+        <p data-i18n="tStep2D">Une vidéo 3D sur mesure de 30 à 45 secondes, offerte, pour évaluer le style avec votre équipe.</p>
       </div>
       <div class="step">
         <div class="n">3</div>
@@ -820,7 +824,7 @@
 <section id="faq">
   <div class="wrap">
     <div class="assurance">
-      <div><div class="big">30–40 s</div><div class="lbl" data-i18n="as1">d’essai 3D offert, sur votre pièce, sans engagement</div></div>
+      <div><div class="big">30–45 s</div><div class="lbl" data-i18n="as1">d’essai 3D offert, sur votre pièce, sans engagement</div></div>
       <div><div class="big" data-i18n="as2b">Validé avec vous</div><div class="lbl" data-i18n="as2">script et détails visuels relus par votre équipe</div></div>
       <div><div class="big" data-i18n="as3b">Toutes langues</div><div class="lbl" data-i18n="as3">voix off et sous-titres natifs, sans limitation</div></div>
       <div><div class="big" data-i18n="as4b">Suisse</div><div class="lbl" data-i18n="as4">échanges directs, en français ou en anglais</div></div>
@@ -832,7 +836,7 @@
     <div class="faq">
       <details>
         <summary data-i18n="faq1Q">L’essai est-il vraiment gratuit ?</summary>
-        <div class="a" data-i18n="faq1A">Oui. Vous choisissez une pièce, un mécanisme ou une exposition à venir, et vous recevez une vidéo 3D sur mesure de 30 à 40 secondes, offerte et sans engagement, pour évaluer le style avec votre équipe.</div>
+        <div class="a" data-i18n="faq1A">Oui. Vous choisissez une pièce, un mécanisme ou une exposition à venir, et vous recevez une vidéo 3D sur mesure de 30 à 45 secondes, offerte et sans engagement, pour évaluer le style avec votre équipe.</div>
       </details>
       <details>
         <summary data-i18n="faq2Q">Et si le film ne nous convient pas ?</summary>
@@ -941,7 +945,7 @@ heroEyebrow:"Museums · Science · Engineering · Horology · B2B",
 heroTitle:"The invisible,<br>finally <span class=\"serif-i\">visible.</span>",
 heroSub:"Realistic 3D films that reveal how your objects and mechanisms work. For museums, science, engineering and B2B teams — a clear visual account, reviewed with your team.",
 heroCta:"Request my free 3D trial",heroCta2:"▶ Watch the films",
-hm1b:"30–40 s free",hm1:"on your own piece, no commitment",hm2:"social, QR codes, on-site screens",
+hm1b:"30–45 s free",hm1:"on your own piece, no commitment",hm2:"social, QR codes, on-site screens",
 hm3b:"Every language",hm3:"native voice-over and subtitles",hm4b:"Reviewed with you",hm4:"script and details checked by your team",
 heroAlt:"Studio LS 3D film: a cable-stayed bridge under construction at sea, a floating crane lifting a deck segment",
 heroPlay:"Play the film · 39 s",
@@ -990,9 +994,9 @@ procAlt2:"Final film: the sea bridge, a floating crane placing a deck segment",
 proc3T:"The final film",proc3D:"Voice-over, subtitles, 9:16 and 16:9 formats — ready for your screens and social channels.",
 vbTitle:"You stay in control:",vb1:"Script validated before production",vb2:"Visual details checked",vb3:"Languages and formats of your choice",
 trialKicker:"Free trial · No commitment",trialTitle:"See your piece<br>in 3D. <span class=\"serif-i\">Free.</span>",
-trialSub:"Not a quote. Not a promise. A real 30 to 40 second film, on your subject, to show your team.",
+trialSub:"Not a quote. Not a promise. A real 30 to 45 second film, on your subject, to show your team.",
 tStep1T:"Pick one piece",tStep1D:"One flagship piece, mechanism or upcoming exhibition. Set up your request below — one email is enough.",
-tStep2T:"Receive a 3D trial",tStep2D:"A free custom 3D video of 30 to 40 seconds, to evaluate the style with your team.",
+tStep2T:"Receive a 3D trial",tStep2D:"A free custom 3D video of 30 to 45 seconds, to evaluate the style with your team.",
 tStep3T:"Continue only if it fits",tStep3D:"If the film meets your expectations, we discuss a monthly production tailored to your calendar.",
 cfgTitle:"Set up your trial",cfgSub:"Four choices and your email is ready. Nothing is sent automatically: you review it, then send it from your own mailbox.",
 cfgF1:"1 · Your institution",optMuseum:"Museum / heritage",optScience:"Science / technical",optWatch:"Horology / manufacture",optB2b:"Engineering / B2B",optOther:"Other institution",
@@ -1004,7 +1008,7 @@ trialFine:"Based in Switzerland · Direct exchanges in French or English · Noth
 as1:"of free 3D trial, on your piece, no commitment",as2b:"Reviewed with you",as2:"script and visual details checked by your team",
 as3b:"Every language",as3:"native voice-over and subtitles, no limitation",as4b:"Switzerland",as4:"direct exchanges, in French or English",
 faqKicker:"Frequently asked questions",faqTitle:"Before you <span class=\"serif-i\">start.</span>",
-faq1Q:"Is the trial really free?",faq1A:"Yes. You pick a piece, a mechanism or an upcoming exhibition, and you receive a custom 3D video of 30 to 40 seconds, free and with no commitment, to evaluate the style with your team.",
+faq1Q:"Is the trial really free?",faq1A:"Yes. You pick a piece, a mechanism or an upcoming exhibition, and you receive a custom 3D video of 30 to 45 seconds, free and with no commitment, to evaluate the style with your team.",
 faq2Q:"What if the film does not suit us?",faq2A:"You simply do not continue. What comes next — a monthly production tailored to your calendar — is only discussed if the film meets your expectations.",
 faq3Q:"What do you need from us to start?",faq3A:"A subject: one flagship piece, mechanism or upcoming exhibition. The configurator above prepares your email in four choices — <a href=\"#essai\">set up my trial</a>. Everything else is discussed directly, in French or English.",
 faq4Q:"Who validates historical and technical accuracy?",faq4A:"Your team. The script and visual details are validated with you before final delivery, so the film is as accurate as it is spectacular.",
@@ -1027,7 +1031,7 @@ heroEyebrow:"Museen · Wissenschaft · Technik · Uhrmacherei · B2B",
 heroTitle:"Das Unsichtbare,<br>endlich <span class=\"serif-i\">sichtbar.</span>",
 heroSub:"Realistische 3D-Filme, die Ihre Exponate und Mechanismen zum Leben erwecken. Für Museen, Wissenschaft, Technik und B2B-Teams — eine klare Bildsprache, abgestimmt mit Ihrem Team.",
 heroCta:"Meinen kostenlosen 3D-Testfilm anfordern",heroCta2:"▶ Filme ansehen",
-hm1b:"30–40 s kostenlos",hm1:"an Ihrem Exponat, unverbindlich",hm2:"Social Media, QR-Codes, Bildschirme vor Ort",
+hm1b:"30–45 s kostenlos",hm1:"an Ihrem Exponat, unverbindlich",hm2:"Social Media, QR-Codes, Bildschirme vor Ort",
 hm3b:"Alle Sprachen",hm3:"muttersprachliches Voice-over und Untertitel",hm4b:"Mit Ihnen abgestimmt",hm4:"Skript und Details von Ihrem Team geprüft",
 heroAlt:"3D-Film von Studio LS: eine Schrägseilbrücke im Bau im Meer, ein Schwimmkran hebt ein Fahrbahnsegment",
 heroPlay:"Film abspielen · 39 s",
@@ -1076,9 +1080,9 @@ procAlt2:"Finaler Film: die Meeresbrücke, ein Schwimmkran setzt ein Fahrbahnseg
 proc3T:"Der finale Film",proc3D:"Voice-over, Untertitel, Formate 9:16 und 16:9 — bereit für Ihre Bildschirme und Kanäle.",
 vbTitle:"Sie behalten die Kontrolle:",vb1:"Skript vor Produktion freigegeben",vb2:"Visuelle Details geprüft",vb3:"Sprachen und Formate nach Wahl",
 trialKicker:"Kostenloser Testfilm · Unverbindlich",trialTitle:"Ihr Exponat in 3D.<br><span class=\"serif-i\">Kostenlos.</span>",
-trialSub:"Kein Angebot. Kein Versprechen. Ein echter Film von 30 bis 40 Sekunden zu Ihrem Thema, zum Zeigen an Ihr Team.",
+trialSub:"Kein Angebot. Kein Versprechen. Ein echter Film von 30 bis 45 Sekunden zu Ihrem Thema, zum Zeigen an Ihr Team.",
 tStep1T:"Ein Exponat wählen",tStep1D:"Ein zentrales Exponat, ein Mechanismus oder eine kommende Ausstellung. Stellen Sie Ihre Anfrage unten zusammen — eine E-Mail genügt.",
-tStep2T:"Einen 3D-Testfilm erhalten",tStep2D:"Ein kostenloses, massgeschneidertes 3D-Video von 30 bis 40 Sekunden, um den Stil mit Ihrem Team zu beurteilen.",
+tStep2T:"Einen 3D-Testfilm erhalten",tStep2D:"Ein kostenloses, massgeschneidertes 3D-Video von 30 bis 45 Sekunden, um den Stil mit Ihrem Team zu beurteilen.",
 tStep3T:"Nur weitermachen, wenn es passt",tStep3D:"Wenn der Film Ihren Erwartungen entspricht, besprechen wir eine monatliche Produktion, abgestimmt auf Ihren Zeitplan.",
 cfgTitle:"Testfilm zusammenstellen",cfgSub:"Vier Entscheidungen und Ihre E-Mail ist bereit. Nichts wird automatisch gesendet: Sie prüfen und senden aus Ihrem eigenen Postfach.",
 cfgF1:"1 · Ihre Institution",optMuseum:"Museum / Kulturerbe",optScience:"Wissenschaft / Technik",optWatch:"Uhrmacherei / Manufaktur",optB2b:"Ingenieurwesen / B2B",optOther:"Andere Institution",
@@ -1090,7 +1094,7 @@ trialFine:"Mit Sitz in der Schweiz · Direkter Austausch auf Französisch oder E
 as1:"kostenloser 3D-Testfilm, an Ihrem Exponat, unverbindlich",as2b:"Mit Ihnen abgestimmt",as2:"Skript und visuelle Details von Ihrem Team geprüft",
 as3b:"Alle Sprachen",as3:"muttersprachliches Voice-over und Untertitel, ohne Einschränkung",as4b:"Schweiz",as4:"direkter Austausch, auf Französisch oder Englisch",
 faqKicker:"Häufige Fragen",faqTitle:"Bevor Sie <span class=\"serif-i\">starten.</span>",
-faq1Q:"Ist der Testfilm wirklich kostenlos?",faq1A:"Ja. Sie wählen ein Exponat, einen Mechanismus oder eine kommende Ausstellung und erhalten ein massgeschneidertes 3D-Video von 30 bis 40 Sekunden, kostenlos und unverbindlich, um den Stil mit Ihrem Team zu beurteilen.",
+faq1Q:"Ist der Testfilm wirklich kostenlos?",faq1A:"Ja. Sie wählen ein Exponat, einen Mechanismus oder eine kommende Ausstellung und erhalten ein massgeschneidertes 3D-Video von 30 bis 45 Sekunden, kostenlos und unverbindlich, um den Stil mit Ihrem Team zu beurteilen.",
 faq2Q:"Und wenn der Film uns nicht überzeugt?",faq2A:"Dann machen Sie einfach nicht weiter. Der nächste Schritt — eine monatliche Produktion nach Ihrem Zeitplan — wird nur besprochen, wenn der Film Ihren Erwartungen entspricht.",
 faq3Q:"Was brauchen Sie von uns für den Start?",faq3A:"Ein Thema: ein zentrales Exponat, einen Mechanismus oder eine kommende Ausstellung. Der Konfigurator oben bereitet Ihre E-Mail in vier Entscheidungen vor — <a href=\"#essai\">Testfilm zusammenstellen</a>. Alles Weitere besprechen wir direkt, auf Französisch oder Englisch.",
 faq4Q:"Wer prüft die historische und technische Genauigkeit?",faq4A:"Ihr Team. Skript und visuelle Details werden vor der finalen Lieferung mit Ihnen abgestimmt, damit der Film so genau wie spektakulär ist.",
@@ -1113,7 +1117,7 @@ heroEyebrow:"Musei · Scienza · Ingegneria · Orologeria · B2B",
 heroTitle:"L’invisibile,<br>finalmente <span class=\"serif-i\">visibile.</span>",
 heroSub:"Film 3D realistici che raccontano i vostri oggetti e meccanismi. Per musei, scienza, ingegneria e team B2B — un racconto visivo chiaro, validato con il vostro team.",
 heroCta:"Richiedere la mia prova 3D gratuita",heroCta2:"▶ Guardare i film",
-hm1b:"30–40 s gratuiti",hm1:"sul vostro oggetto, senza impegno",hm2:"social, QR code, schermi in sede",
+hm1b:"30–45 s gratuiti",hm1:"sul vostro oggetto, senza impegno",hm2:"social, QR code, schermi in sede",
 hm3b:"Tutte le lingue",hm3:"voce narrante e sottotitoli madrelingua",hm4b:"Validato con voi",hm4:"script e dettagli riletti dal vostro team",
 heroAlt:"Film 3D Studio LS: un ponte strallato in costruzione in mare aperto, una gru galleggiante solleva un segmento dell’impalcato",
 heroPlay:"Riprodurre il film · 39 s",
@@ -1162,9 +1166,9 @@ procAlt2:"Film finale: il ponte in mare, una gru galleggiante posa un segmento d
 proc3T:"Il film finale",proc3D:"Voce narrante, sottotitoli, formati 9:16 e 16:9 — pronto per i vostri schermi e canali social.",
 vbTitle:"Mantenete il controllo:",vb1:"Script validato prima della produzione",vb2:"Dettagli visivi verificati",vb3:"Lingue e formati a scelta",
 trialKicker:"Prova gratuita · Senza impegno",trialTitle:"Vedete il vostro oggetto<br>in 3D. <span class=\"serif-i\">Gratis.</span>",
-trialSub:"Non un preventivo. Non una promessa. Un vero film di 30–40 secondi, sul vostro tema, da mostrare al vostro team.",
+trialSub:"Non un preventivo. Non una promessa. Un vero film di 30–45 secondi, sul vostro tema, da mostrare al vostro team.",
 tStep1T:"Scegliere un oggetto",tStep1D:"Un pezzo di punta, un meccanismo o una mostra in programma. Preparate la richiesta qui sotto: basta un’e-mail.",
-tStep2T:"Ricevere una prova 3D",tStep2D:"Un video 3D su misura di 30–40 secondi, gratuito, per valutare lo stile con il vostro team.",
+tStep2T:"Ricevere una prova 3D",tStep2D:"Un video 3D su misura di 30–45 secondi, gratuito, per valutare lo stile con il vostro team.",
 tStep3T:"Proseguire solo se vi convince",tStep3D:"Se il film risponde alle vostre aspettative, valutiamo insieme una produzione mensile adatta al vostro calendario.",
 cfgTitle:"Preparate la vostra prova",cfgSub:"Quattro scelte e la vostra e-mail è pronta. Nulla viene inviato automaticamente: rileggete e inviate dalla vostra casella.",
 cfgF1:"1 · La vostra istituzione",optMuseum:"Museo / patrimonio",optScience:"Scienza / tecnica",optWatch:"Orologeria / manifattura",optB2b:"Ingegneria / B2B",optOther:"Altra istituzione",
@@ -1176,7 +1180,7 @@ trialFine:"Con sede in Svizzera · Comunicazione diretta in francese o inglese �
 as1:"di prova 3D gratuita, sul vostro oggetto, senza impegno",as2b:"Validato con voi",as2:"script e dettagli visivi riletti dal vostro team",
 as3b:"Tutte le lingue",as3:"voce narrante e sottotitoli madrelingua, senza limiti",as4b:"Svizzera",as4:"comunicazione diretta, in francese o inglese",
 faqKicker:"Domande frequenti",faqTitle:"Prima di <span class=\"serif-i\">iniziare.</span>",
-faq1Q:"La prova è davvero gratuita?",faq1A:"Sì. Scegliete un oggetto, un meccanismo o una mostra in programma e ricevete un video 3D su misura di 30–40 secondi, gratuito e senza impegno, per valutare lo stile con il vostro team.",
+faq1Q:"La prova è davvero gratuita?",faq1A:"Sì. Scegliete un oggetto, un meccanismo o una mostra in programma e ricevete un video 3D su misura di 30–45 secondi, gratuito e senza impegno, per valutare lo stile con il vostro team.",
 faq2Q:"E se il film non ci convince?",faq2A:"Semplicemente non proseguite. Il passo successivo — una produzione mensile adatta al vostro calendario — si discute solo se il film risponde alle vostre aspettative.",
 faq3Q:"Cosa vi serve da noi per iniziare?",faq3A:"Un tema: un pezzo di punta, un meccanismo o una mostra in programma. Il configuratore qui sopra prepara la vostra e-mail in quattro scelte — <a href=\"#essai\">preparare la mia prova</a>. Il resto si discute direttamente, in francese o inglese.",
 faq4Q:"Chi valida l’esattezza storica e tecnica?",faq4A:"Il vostro team. Script e dettagli visivi vengono validati con voi prima della consegna finale, così il film è esatto quanto spettacolare.",
@@ -1221,7 +1225,7 @@ var FILMS=[
        de:"Wie Ingenieure die Fundamente einer Meeresbrücke bauen, Segment für Segment, mitten im Ozean.",
        it:"Come gli ingegneri costruiscono le fondamenta di un ponte in mare, segmento dopo segmento, in mezzo all’oceano."},
  caption:{fr:"Exemple 1 — Comment construire un pont en pleine mer",en:"Example 1 — How engineers build a sea bridge",de:"Beispiel 1 — Wie eine Brücke mitten im Meer gebaut wird",it:"Esempio 1 — Come si costruisce un ponte in mare aperto"}},
-{id:"gotthard",cat:"engineering",dur:"44 s",poster:"/gotthard-poster.jpg",src:"/gotthard.mp4",
+{id:"gotthard",cat:"engineering",dur:"44 s",fmt:"16:9",badge:{fr:"16:9 · Écran sur site",en:"16:9 · On-site screen",de:"16:9 · Bildschirm vor Ort",it:"16:9 · Schermo in loco"},poster:"/gotthard-poster.jpg",src:"/gotthard.mp4",
  title:{fr:"Tunnel du Gothard",en:"Gotthard Tunnel",de:"Gotthardtunnel",it:"Galleria del Gottardo"},
  desc:{fr:"Le percement du tunnel de base du Saint-Gothard : 57 km creusés sous les Alpes suisses, là où aucune caméra ne peut aller.",
        en:"Drilling the Gotthard Base Tunnel: 57 km bored under the Swiss Alps, where no camera can go.",
@@ -1262,7 +1266,7 @@ var lang="fr", currentFilm=FILMS[0], currentCat="all";
 var player=document.getElementById("player"), video=document.getElementById("showcaseVideo"),
     videoSource=document.getElementById("videoSource"), playOverlay=document.getElementById("playOverlay"),
     stageCat=document.getElementById("stageCat"), stageTitle=document.getElementById("stageTitle"),
-    stageDesc=document.getElementById("stageDesc"), stageDur=document.getElementById("stageDur"),
+    stageDesc=document.getElementById("stageDesc"), stageDur=document.getElementById("stageDur"), stageFmt=document.getElementById("stageFmt"), fmtBadge=document.getElementById("fmtBadge"),
     thumbsBox=document.getElementById("thumbs");
 
 FILMS.forEach(function(f){
@@ -1281,7 +1285,7 @@ FILMS.forEach(function(f){
 function renderFilmLabels(){
   FILMS.forEach(function(f){
     f._label.firstChild.nodeValue=f.title[lang];
-    f._small.textContent=f.dur+" · 9:16";
+    f._small.textContent=f.dur+" · "+(f.fmt||"9:16");
     f._btn.setAttribute("aria-label",f.caption[lang]);
   });
 }
@@ -1290,18 +1294,21 @@ function renderStage(){
   stageTitle.textContent=currentFilm.title[lang];
   stageDesc.textContent=currentFilm.desc[lang];
   stageDur.textContent=currentFilm.dur;
+  stageFmt.textContent=currentFilm.badge?currentFilm.badge[lang]:(currentFilm.fmt||"9:16");
+  fmtBadge.hidden=!currentFilm.badge;if(currentFilm.badge)fmtBadge.textContent=currentFilm.badge[lang];
+  player.classList.toggle("wide",!!currentFilm.fmt);
   video.setAttribute("aria-label",currentFilm.caption[lang]);
 }
 function selectFilm(f,focusPlayer){
   currentFilm=f;
   FILMS.forEach(function(x){x._btn.setAttribute("aria-pressed",x===f?"true":"false");});
-  video.pause();player.classList.remove("playing");
+  video.pause();player.classList.remove("playing");video.controls=false;
   video.poster=f.poster;videoSource.src=f.src;video.removeAttribute("src");video.load();
   renderStage();
   if(focusPlayer && window.innerWidth<981){player.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
 }
 playOverlay.addEventListener("click",function(){
-  video.muted=false;video.volume=1;
+  video.muted=false;video.volume=1;video.controls=true;
   var p=video.play();
   if(p&&p.catch)p.catch(function(){player.classList.remove("playing");});
 });
@@ -1335,10 +1342,10 @@ var OPT_LABELS={
  both:{fr:"Les deux (9:16 + 16:9)",en:"Both (9:16 + 16:9)",de:"Beide (9:16 + 16:9)",it:"Entrambi (9:16 + 16:9)"},
  tbd:{fr:"À définir ensemble",en:"To decide together",de:"Gemeinsam festlegen",it:"Da definire insieme"}};
 var MAIL={
-fr:{subject:"Essai 3D gratuit",hello:"Bonjour,",intro:"Je souhaite un essai 3D gratuit de 30 à 40 secondes.",inst:"Type d’institution",subj:"Sujet / pièce",fmt:"Format souhaité",langs:"Langues",tbd:"à préciser",langTbd:"à définir",other:"Autre(s)",thanks:"Merci de me dire la suite.",bye:"Cordialement,",copied:"E-mail copié — collez-le dans votre messagerie.",copyFail:"Copie impossible ici : utilisez le bouton ci-dessus.",addrCopied:"Adresse copiée : contact@studiols.ch"},
-en:{subject:"Free 3D trial",hello:"Hello,",intro:"I would like a free 3D trial of 30 to 40 seconds.",inst:"Type of institution",subj:"Subject / piece",fmt:"Preferred format",langs:"Languages",tbd:"to be specified",langTbd:"to be decided",other:"Other(s)",thanks:"Please let me know the next steps.",bye:"Kind regards,",copied:"Email copied — paste it into your mailbox.",copyFail:"Copying is not possible here: please use the button above.",addrCopied:"Address copied: contact@studiols.ch"},
-de:{subject:"Kostenloser 3D-Testfilm",hello:"Guten Tag,",intro:"Ich wünsche einen kostenlosen 3D-Testfilm von 30 bis 40 Sekunden.",inst:"Art der Institution",subj:"Thema / Exponat",fmt:"Gewünschtes Format",langs:"Sprachen",tbd:"noch anzugeben",langTbd:"noch festzulegen",other:"Andere",thanks:"Bitte teilen Sie mir die nächsten Schritte mit.",bye:"Freundliche Grüsse,",copied:"E-Mail kopiert — fügen Sie sie in Ihr Postfach ein.",copyFail:"Kopieren hier nicht möglich: Bitte verwenden Sie die Schaltfläche oben.",addrCopied:"Adresse kopiert: contact@studiols.ch"},
-it:{subject:"Prova 3D gratuita",hello:"Buongiorno,",intro:"Desidero una prova 3D gratuita di 30–40 secondi.",inst:"Tipo di istituzione",subj:"Tema / oggetto",fmt:"Formato desiderato",langs:"Lingue",tbd:"da precisare",langTbd:"da definire",other:"Altra/e",thanks:"Grazie per indicarmi i prossimi passi.",bye:"Cordiali saluti,",copied:"E-mail copiata: incollatela nella vostra casella.",copyFail:"Copia non possibile qui: usate il pulsante qui sopra.",addrCopied:"Indirizzo copiato: contact@studiols.ch"}};
+fr:{subject:"Essai 3D gratuit",hello:"Bonjour,",intro:"Je souhaite un essai 3D gratuit de 30 à 45 secondes.",inst:"Type d’institution",subj:"Sujet / pièce",fmt:"Format souhaité",langs:"Langues",tbd:"à préciser",langTbd:"à définir",other:"Autre(s)",thanks:"Merci de me dire la suite.",bye:"Cordialement,",copied:"E-mail copié — collez-le dans votre messagerie.",copyFail:"Copie impossible ici : utilisez le bouton ci-dessus.",addrCopied:"Adresse copiée : contact@studiols.ch"},
+en:{subject:"Free 3D trial",hello:"Hello,",intro:"I would like a free 3D trial of 30 to 45 seconds.",inst:"Type of institution",subj:"Subject / piece",fmt:"Preferred format",langs:"Languages",tbd:"to be specified",langTbd:"to be decided",other:"Other(s)",thanks:"Please let me know the next steps.",bye:"Kind regards,",copied:"Email copied — paste it into your mailbox.",copyFail:"Copying is not possible here: please use the button above.",addrCopied:"Address copied: contact@studiols.ch"},
+de:{subject:"Kostenloser 3D-Testfilm",hello:"Guten Tag,",intro:"Ich wünsche einen kostenlosen 3D-Testfilm von 30 bis 45 Sekunden.",inst:"Art der Institution",subj:"Thema / Exponat",fmt:"Gewünschtes Format",langs:"Sprachen",tbd:"noch anzugeben",langTbd:"noch festzulegen",other:"Andere",thanks:"Bitte teilen Sie mir die nächsten Schritte mit.",bye:"Freundliche Grüsse,",copied:"E-Mail kopiert — fügen Sie sie in Ihr Postfach ein.",copyFail:"Kopieren hier nicht möglich: Bitte verwenden Sie die Schaltfläche oben.",addrCopied:"Adresse kopiert: contact@studiols.ch"},
+it:{subject:"Prova 3D gratuita",hello:"Buongiorno,",intro:"Desidero una prova 3D gratuita di 30–45 secondi.",inst:"Tipo di istituzione",subj:"Tema / oggetto",fmt:"Formato desiderato",langs:"Lingue",tbd:"da precisare",langTbd:"da definire",other:"Altra/e",thanks:"Grazie per indicarmi i prossimi passi.",bye:"Cordiali saluti,",copied:"E-mail copiata: incollatela nella vostra casella.",copyFail:"Copia non possibile qui: usate il pulsante qui sopra.",addrCopied:"Indirizzo copiato: contact@studiols.ch"}};
 var state={institution:"museum",format:"both",langues:["Français","English"]};
 var subjectInput=document.getElementById("subjectInput"),
     emailSubject=document.getElementById("emailSubject"),
