@@ -46,8 +46,6 @@ LD = {
   "videos": [
    ["Pont en mer — Comment construire un pont en pleine mer", "Film explicatif 3D réaliste montrant comment les ingénieurs posent les fondations d’un pont en pleine mer, puis installent son tablier segment par segment."],
    ["Tunnel du Gothard — Creuser 57 km sous les Alpes", "Film explicatif 3D réaliste sur le percement du tunnel de base du Saint-Gothard sous les Alpes suisses."],
-   ["Phare en mer — Construire un phare face aux vagues", "Film explicatif 3D réaliste sur l’assemblage de blocs de granit imbriqués pour un phare en pleine mer."],
-   ["Montre — Résister à la pression de l’eau", "Film explicatif 3D réaliste montrant comment une montre résiste à la pression de l’eau grâce à sa couronne vissée et à ses joints."],
    ["Train à crémaillère 48 % — Ingénierie alpine suisse", "Film explicatif 3D réaliste sur la double crémaillère permettant à un train de gravir une pente de 48 %."],
    ["Tour de Pise — Stabilisation d’un monument historique", "Film explicatif 3D réaliste montrant comment les ingénieurs ont stabilisé la tour de Pise par extraction de sol."]
   ]
@@ -59,8 +57,6 @@ LD = {
   "videos": [
    ["Sea bridge — How to build a bridge in the open sea", "Realistic 3D explainer film showing how engineers lay the foundations of a bridge out at sea, then install its deck segment by segment."],
    ["Gotthard Tunnel — Drilling 57 km under the Alps", "Realistic 3D explainer film about the boring of the Gotthard Base Tunnel under the Swiss Alps."],
-   ["Offshore lighthouse — Building a lighthouse against the waves", "Realistic 3D explainer film about assembling interlocking granite blocks for an offshore lighthouse."],
-   ["Watch — Resisting water pressure", "Realistic 3D explainer film showing how a watch resists water pressure thanks to its screw-down crown and gaskets."],
    ["48% rack railway — Swiss alpine engineering", "Realistic 3D explainer film about the double rack that lets a train climb a 48% slope."],
    ["Leaning Tower of Pisa — Stabilising a historic monument", "Realistic 3D explainer film showing how engineers stabilised the Leaning Tower of Pisa by extracting soil."]
   ]
@@ -72,8 +68,6 @@ LD = {
   "videos": [
    ["Brücke im Meer — Wie man eine Brücke mitten im Meer baut", "Realistischer 3D-Erklärfilm, der zeigt, wie Ingenieure die Fundamente einer Brücke mitten im Meer setzen und dann ihr Brückendeck Segment für Segment einbauen."],
    ["Gotthardtunnel — 57 km unter den Alpen bohren", "Realistischer 3D-Erklärfilm über den Bau des Gotthard-Basistunnels unter den Schweizer Alpen."],
-   ["Leuchtturm im Meer — Einen Leuchtturm gegen die Wellen bauen", "Realistischer 3D-Erklärfilm über das Zusammenfügen ineinandergreifender Granitblöcke für einen Leuchtturm im Meer."],
-   ["Uhr — Dem Wasserdruck standhalten", "Realistischer 3D-Erklärfilm, der zeigt, wie eine Uhr dem Wasserdruck dank verschraubter Krone und Dichtungen standhält."],
    ["Zahnradbahn 48 % — Schweizer Alpentechnik", "Realistischer 3D-Erklärfilm über die doppelte Zahnstange, mit der ein Zug eine 48-%-Steigung erklimmt."],
    ["Schiefer Turm von Pisa — Ein historisches Monument stabilisieren", "Realistischer 3D-Erklärfilm, der zeigt, wie Ingenieure den Schiefen Turm von Pisa durch Bodenentnahme stabilisierten."]
   ]
@@ -85,8 +79,6 @@ LD = {
   "videos": [
    ["Ponte in mare — Come costruire un ponte in mare aperto", "Film esplicativo 3D realistico che mostra come gli ingegneri posano le fondamenta di un ponte in mare aperto, poi installano il suo impalcato segmento dopo segmento."],
    ["Galleria del Gottardo — Scavare 57 km sotto le Alpi", "Film esplicativo 3D realistico sullo scavo della galleria di base del San Gottardo sotto le Alpi svizzere."],
-   ["Faro in mare — Costruire un faro contro le onde", "Film esplicativo 3D realistico sull’assemblaggio di blocchi di granito incastrati per un faro in mare aperto."],
-   ["Orologio — Resistere alla pressione dell’acqua", "Film esplicativo 3D realistico che mostra come un orologio resiste alla pressione dell’acqua grazie alla corona a vite e alle sue guarnizioni."],
    ["Treno a cremagliera 48 % — Ingegneria alpina svizzera", "Film esplicativo 3D realistico sulla doppia cremagliera che permette a un treno di salire una pendenza del 48 %."],
    ["Torre di Pisa — Stabilizzazione di un monumento storico", "Film esplicativo 3D realistico che mostra come gli ingegneri hanno stabilizzato la Torre di Pisa estraendo terreno."]
   ]
@@ -220,13 +212,6 @@ def build(lang, src_html, data):
         soup.find(id="stageTitle").string = f0["title"][lang]
         soup.find(id="stageDesc").string = f0["desc"][lang]
         soup.find(id="showcaseVideo")["aria-label"] = f0["caption"][lang]
-        for pill in soup.select(".lang-pills .chip-btn"):
-            on = pill.get("data-langcode") == lang
-            pill["aria-pressed"] = "true" if on else "false"
-            if on:
-                soup.find(id="subtitle").string = pill["data-sub"]
-                soup.find(id="voiceLabel").string = pill["data-voice"]
-
     for b in soup.select(".lang-switch button"):
         b["aria-pressed"] = "true" if b.get("data-lang") == lang else "false"
 
@@ -237,7 +222,7 @@ def build(lang, src_html, data):
         t.decompose()
     source = soup.find(id="videoSource")
     if m.get("clean"):
-        source["src"] = "/" + f0["id"] + "-clean.mp4"
+        source["src"] = (m.get("sources") or {}).get(lang) or "/" + f0["id"] + "-clean.mp4"
         tr = soup.new_tag("track")
         tr["kind"] = "subtitles"
         tr["src"] = "/subtitles/" + f0["id"] + "." + lang + ".vtt"
@@ -248,12 +233,30 @@ def build(lang, src_html, data):
     else:
         source["src"] = m.get("src", f0["src"])
     note = soup.find(id="voiceNote")
-    note.string = dict_.get("voiceNote", "")
-    if m.get("clean") and lang != "en":
+    localized = bool((m.get("sources") or {}).get(lang))
+    if m.get("clean") and lang != "en" and not localized:
+        note.string = dict_.get("voiceNote", "")
         if note.has_attr("hidden"):
             del note["hidden"]
     else:
+        note.clear()
         note["hidden"] = ""
+
+    # Point structured video data at the same file played on this language page.
+    ld = json.loads(ld_tag.string)
+    by_thumb = {BASE + f["poster"]: f for f in films}
+    for node in ld["@graph"]:
+        if node["@type"] == "ItemList":
+            for item in node["itemListElement"]:
+                f = by_thumb.get(item.get("thumbnailUrl"))
+                if not f:
+                    continue
+                fm = media.get(f["id"], {})
+                src = (fm.get("sources") or {}).get(lang)
+                if fm.get("clean") and src:
+                    item["contentUrl"] = BASE + src
+                    item["inLanguage"] = lang
+    ld_tag.string = "\n" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "\n"
 
     out = str(soup)
     if not out.lstrip().lower().startswith("<!doctype"):
