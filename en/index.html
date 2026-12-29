@@ -201,8 +201,6 @@
   .play-overlay .disc{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);color:#000;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:5px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .2s ease,background .2s ease}
   .play-overlay:hover .disc{transform:scale(1.07);background:var(--bronze-light)}
   .player.playing .play-overlay{display:none}
-  .player.wide{aspect-ratio:16/9;max-height:none}
-  .fmt-badge{position:absolute;top:14px;left:14px;z-index:3;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:980px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.02em;pointer-events:none}
   .stage-info .cat{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e8c07a}
   .stage-info h3{margin:10px 0 0;font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.06}
   .stage-info .desc{margin:18px 0 0;font-size:18px;line-height:1.58;color:#d6d6da;max-width:480px}
@@ -381,7 +379,6 @@
     .hero-film{order:2}
     .stage{grid-template-columns:1fr;gap:36px}
     .player{max-width:400px}
-    .player.wide{max-width:100%}
     .stage-info{text-align:center}
     .stage-info .desc{margin-left:auto;margin-right:auto}
     .stage-info .meta{justify-content:center}
@@ -561,7 +558,6 @@
         <button class="play-overlay" type="button" id="playOverlay" aria-label="Lire la vidéo">
           <span class="disc" aria-hidden="true">▶</span>
         </button>
-        <span class="fmt-badge" id="fmtBadge" hidden>16:9 · Écran sur site</span>
       </div>
       <div class="stage-info" aria-live="polite">
         <div class="cat" id="stageCat">Ingénierie &amp; Construction</div>
@@ -961,7 +957,7 @@ filmsKicker:"Film examples",filmsTitle:"Watch. It is clearer<br>than a <span cla
 filmsSub:"Six films, three worlds. Pick a category, tap a film to play it.",
 catAll:"All films",catEng:"Engineering & Construction",catHor:"Horology & Transport",catHer:"Heritage & History",
 stageMetaLang:"Voice-over + subtitles",
-filmsFoot:"Vertical 9:16 format, made for social media, QR codes and your visitors’ screens.",filmsFootWide:"Horizontal 16:9 format, made for on-site screens, exhibition halls and presentations.",
+filmsFoot:"Vertical 9:16 format, made for social media, QR codes and your visitors’ screens.",
 precKicker:"Historical & technical accuracy",precTitle:"Beautiful, yes.<br><span class=\"serif-i\">Accurate,</span> first.",
 precSub:"A spectacular but wrong film is useless to a museum. Here, every detail is reviewed before delivery — your expertise has the final word, not the visual effect.",
 prec1:"<b>Script validated with your team</b> before final delivery.",
@@ -1047,7 +1043,7 @@ filmsKicker:"Filmbeispiele",filmsTitle:"Sehen Sie selbst. Klarer<br>als jede <sp
 filmsSub:"Sechs Filme, drei Welten. Wählen Sie eine Kategorie und tippen Sie auf einen Film, um ihn abzuspielen.",
 catAll:"Alle Filme",catEng:"Ingenieurwesen & Bau",catHor:"Uhrmacherei & Verkehr",catHer:"Kulturerbe & Geschichte",
 stageMetaLang:"Voice-over + Untertitel",
-filmsFoot:"Hochformat 9:16, gemacht für Social Media, QR-Codes und die Bildschirme Ihrer Besucher.",filmsFootWide:"Querformat 16:9, gemacht für Bildschirme vor Ort, Ausstellungshallen und Präsentationen.",
+filmsFoot:"Hochformat 9:16, gemacht für Social Media, QR-Codes und die Bildschirme Ihrer Besucher.",
 precKicker:"Historische & technische Genauigkeit",precTitle:"Schön, ja.<br><span class=\"serif-i\">Genau</span> zuerst.",
 precSub:"Ein spektakulärer, aber falscher Film nützt einem Museum nichts. Hier wird jedes Detail vor der Lieferung geprüft — Ihre Expertise entscheidet, nicht der visuelle Effekt.",
 prec1:"<b>Skript mit Ihrem Team abgestimmt</b> vor der finalen Lieferung.",
@@ -1133,7 +1129,7 @@ filmsKicker:"Esempi di film",filmsTitle:"Guardate. È più chiaro<br>di un <span
 filmsSub:"Sei film, tre universi. Scegliete una categoria e toccate un film per riprodurlo.",
 catAll:"Tutti i film",catEng:"Ingegneria & Costruzioni",catHor:"Orologeria & Trasporti",catHer:"Patrimonio & Storia",
 stageMetaLang:"Voce narrante + sottotitoli",
-filmsFoot:"Formato verticale 9:16, pensato per i social, i QR code e gli schermi dei vostri visitatori.",filmsFootWide:"Formato orizzontale 16:9, pensato per gli schermi in sede, le sale espositive e le presentazioni.",
+filmsFoot:"Formato verticale 9:16, pensato per i social, i QR code e gli schermi dei vostri visitatori.",
 precKicker:"Rigore storico & tecnico",precTitle:"Bello, sì.<br><span class=\"serif-i\">Esatto,</span> prima di tutto.",
 precSub:"Un film spettacolare ma sbagliato non serve a un museo. Qui ogni dettaglio viene riletto prima della consegna — conta la vostra competenza, non l’effetto visivo.",
 prec1:"<b>Script validato con il vostro team</b> prima della consegna finale.",
@@ -1206,7 +1202,6 @@ document.querySelectorAll("[data-i18n-alt]").forEach(function(el){frAlt[el.getAt
 document.querySelectorAll("[data-i18n-ph]").forEach(function(el){frPh[el.getAttribute("data-i18n-ph")]=el.getAttribute("placeholder");});
 I18N.fr=Object.assign({},frText,frHtml,frAlt,frPh);
 I18N.fr.revAria="Révéler le mécanisme : glissez pour passer de la pièce fermée à l’intérieur";
-I18N.fr.filmsFootWide="Format horizontal 16:9, pensé pour les écrans sur site, les halls d’exposition et les présentations.";
 I18N.fr.playAria="Lire la vidéo";
 
 var META={
@@ -1227,7 +1222,7 @@ var FILMS=[
        de:"Wie Ingenieure die Fundamente einer Meeresbrücke bauen, Segment für Segment, mitten im Ozean.",
        it:"Come gli ingegneri costruiscono le fondamenta di un ponte in mare, segmento dopo segmento, in mezzo all’oceano."},
  caption:{fr:"Exemple 1 — Comment construire un pont en pleine mer",en:"Example 1 — How engineers build a sea bridge",de:"Beispiel 1 — Wie eine Brücke mitten im Meer gebaut wird",it:"Esempio 1 — Come si costruisce un ponte in mare aperto"}},
-{id:"gotthard",cat:"engineering",dur:"44 s",fmt:"16:9",badge:{fr:"16:9 · Écran sur site",en:"16:9 · On-site screen",de:"16:9 · Bildschirm vor Ort",it:"16:9 · Schermo in loco"},poster:"/gotthard-poster.jpg",src:"/gotthard.mp4",
+{id:"gotthard",cat:"engineering",dur:"44 s",poster:"/gotthard-poster.jpg",src:"/gotthard.mp4",
  title:{fr:"Tunnel du Gothard",en:"Gotthard Tunnel",de:"Gotthardtunnel",it:"Galleria del Gottardo"},
  desc:{fr:"Le percement du tunnel de base du Saint-Gothard : 57 km creusés sous les Alpes suisses, là où aucune caméra ne peut aller.",
        en:"Drilling the Gotthard Base Tunnel: 57 km bored under the Swiss Alps, where no camera can go.",
@@ -1268,7 +1263,7 @@ var lang="fr", currentFilm=FILMS[0], currentCat="all";
 var player=document.getElementById("player"), video=document.getElementById("showcaseVideo"),
     videoSource=document.getElementById("videoSource"), playOverlay=document.getElementById("playOverlay"),
     stageCat=document.getElementById("stageCat"), stageTitle=document.getElementById("stageTitle"),
-    stageDesc=document.getElementById("stageDesc"), stageDur=document.getElementById("stageDur"), stageFmt=document.getElementById("stageFmt"), fmtBadge=document.getElementById("fmtBadge"),
+    stageDesc=document.getElementById("stageDesc"), stageDur=document.getElementById("stageDur"), stageFmt=document.getElementById("stageFmt"),
     thumbsBox=document.getElementById("thumbs");
 
 FILMS.forEach(function(f){
@@ -1297,10 +1292,8 @@ function renderStage(){
   stageDesc.textContent=currentFilm.desc[lang];
   stageDur.textContent=currentFilm.dur;
   stageFmt.textContent=currentFilm.fmt||"9:16";
-  fmtBadge.hidden=!currentFilm.badge;if(currentFilm.badge)fmtBadge.textContent=currentFilm.badge[lang];
   var ff=document.getElementById("filmsFoot");
-  if(ff)ff.textContent=currentFilm.fmt?(I18N[lang].filmsFootWide||""):(I18N[lang].filmsFoot||"");
-  player.classList.toggle("wide",!!currentFilm.fmt);
+  if(ff)ff.textContent=(I18N[lang].filmsFoot||"");
   video.setAttribute("aria-label",currentFilm.caption[lang]);
 }
 function selectFilm(f,focusPlayer){
