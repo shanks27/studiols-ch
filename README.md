@@ -11,7 +11,7 @@ Use the film id from `FILMS` in `index.html`: `sea-bridge`, `gotthard`, `rack-ra
 3. In `index.html`, update that film's entry in `FILM_MEDIA`, for example:
 
    ```js
-   "gotthard":{src:"/gotthard.mp4",clean:true,sources:{fr:"/gotthard-clean.fr.mp4",en:"/gotthard-clean.en.mp4",de:"/gotthard-clean.de.mp4",it:"/gotthard-clean.it.mp4"}},
+   "gotthard":{src:"/gotthard-clean.fr.mp4",clean:true,sources:{fr:"/gotthard-clean.fr.mp4",en:"/gotthard-clean.en.mp4",de:"/gotthard-clean.de.mp4",it:"/gotthard-clean.it.mp4"}},
    ```
 
    Each page plays its own language and enables only that language's subtitles. Without a localized source, a clean film falls back to `/<id>-clean.mp4` (English voice). `clean:false` keeps the current video with burned-in captions.
