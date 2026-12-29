@@ -18,7 +18,7 @@ Studio LS serves museums, cultural institutions and B2B teams across Switzerland
 
 ## Exemples de réalisations
 - [Pont en mer (40 s)](https://studiols.ch/sea-bridge-clean.fr.mp4) : Comment les ingénieurs posent les fondations d'un pont en pleine mer, puis installent son tablier segment par segment. Voix off : [FR](https://studiols.ch/sea-bridge-clean.fr.mp4), [EN](https://studiols.ch/sea-bridge-clean.en.mp4), [DE](https://studiols.ch/sea-bridge-clean.de.mp4), [IT](https://studiols.ch/sea-bridge-clean.it.mp4).
-- [Tunnel du Gothard (44 s)](https://studiols.ch/gotthard.mp4) : Comment creuser 57 km sous les Alpes sans effondrement.
+- [Tunnel du Gothard (44 s)](https://studiols.ch/gotthard-clean.fr.mp4) : Comment creuser 57 km sous les Alpes sans effondrement. Voix off : [FR](https://studiols.ch/gotthard-clean.fr.mp4), [EN](https://studiols.ch/gotthard-clean.en.mp4), [DE](https://studiols.ch/gotthard-clean.de.mp4), [IT](https://studiols.ch/gotthard-clean.it.mp4).
 - [Train à crémaillère 48 % (40 s)](https://studiols.ch/rack-railway.mp4) : Comment un train gravit une pente alpine de 48 %.
 - [Tour de Pise (41 s)](https://studiols.ch/pisa.mp4) : Comment les ingénieurs ont stabilisé la tour de Pise.
 
