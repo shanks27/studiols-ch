@@ -401,6 +401,70 @@
   @media (max-width:480px){
     .thumbs>.thumb{flex-basis:calc((100% - 14px) / 2)}
   }
+
+  /* Tarifs */
+  .pricing{scroll-margin-top:8px}
+  .pr-trial{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 36px;margin:0 0 36px;
+    background:#f7efe3;border:1.5px solid var(--bronze-light);border-radius:var(--radius)}
+  .pr-trial h3{font-size:clamp(23px,2.6vw,31px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+  .pr-trial-kicker{margin:0;color:var(--bronze-dark);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .pr-trial-text{margin:0;color:#4b4b4f;font-size:16px;line-height:1.5;max-width:720px}
+  .pr-trial>.btn{flex:0 0 auto;max-width:300px}
+  .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+  .pr-card{position:relative;min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:40px 30px 30px;box-shadow:0 8px 28px rgba(0,0,0,.04)}
+  .pr-card.pr-reco{background:#111;color:#f5f5f7;border:2px solid var(--bronze-light);padding:39px 29px 29px;
+    box-shadow:0 20px 48px rgba(0,0,0,.20)}
+  .pr-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--bronze);color:#fff;
+    border-radius:980px;padding:6px 18px;font-size:13px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .pr-name{margin:0 0 24px;font-size:25px;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .pr-pricing{padding-bottom:24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .pr-reco .pr-pricing{border-color:#444}
+  .pr-from{font-size:15px;font-weight:600;color:var(--bronze-dark)}
+  .pr-reco .pr-from{color:var(--bronze-light)}
+  .pr-amount{font-size:clamp(29px,3vw,37px);font-weight:700;letter-spacing:-.035em;line-height:1.12;white-space:nowrap}
+  .pr-reco .pr-amount{color:var(--bronze-light)}
+  .pr-per{font-size:15px;color:var(--grey)}
+  .pr-reco .pr-per{color:#c7c7cc}
+  .pr-list{list-style:none;padding:0;margin:24px 0 32px;flex:1;display:flex;flex-direction:column;gap:14px}
+  .pr-list li{position:relative;padding-left:28px;font-size:16px;line-height:1.48;overflow-wrap:break-word}
+  .pr-list li::before{content:"✓";content:"✓" / "";position:absolute;left:0;top:0;color:var(--bronze);font-weight:700}
+  .pr-reco .pr-list li::before{color:var(--bronze-light)}
+  .pr-card>.btn{width:100%;margin-top:auto;padding:13px 16px;font-size:16px}
+  .pr-terms{margin:28px auto 0;max-width:1000px;text-align:center;color:var(--grey);font-size:15px;line-height:1.6}
+  .pr-terms b{color:var(--ink)}
+  .pr-custom{margin:30px 0 0;padding:24px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px}
+  .pr-custom a{display:inline-block;padding:6px;font-size:clamp(19px,2.3vw,25px);font-weight:600;letter-spacing:-.015em;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .nav-mobile-pricing{display:none}
+  @media (min-width:1081px){
+    .nav-links{gap:16px}.nav-in{gap:18px}.logo span{display:none}
+    .nav-links a{font-size:13.5px}
+    .lang-switch button{min-width:40px;padding-left:6px;padding-right:6px}
+  }
+  @media (max-width:1080px){
+    .nav-mobile-pricing{display:inline-flex;align-items:center;margin-left:auto;color:var(--bronze-dark);font-size:14px;font-weight:700;white-space:nowrap;padding:10px 0}
+    .nav-in .lang-switch{margin-left:0}
+  }
+  @media (max-width:900px){
+    .pr-grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto;gap:30px}
+    .pr-trial{flex-direction:column;align-items:stretch;gap:20px;padding:26px 22px}
+    .pr-trial>.btn{max-width:none;width:100%}
+    .pr-amount{font-size:36px}
+  }
+  @media (max-width:480px){
+    .pricing .wrap{padding:0 16px}
+    .pricing .sec-head{margin-bottom:36px}
+    .pr-card,.pr-card.pr-reco{padding:32px 20px 22px;border-radius:22px}
+    .pr-amount{font-size:32px}
+    .pr-custom{padding:18px 14px}
+  }
+  @media (max-width:480px){
+    .nav-in{gap:6px;padding-left:10px;padding-right:10px}
+    .nav-in .logo{font-size:13px;letter-spacing:0}
+    .nav-mobile-pricing{font-size:13px}
+    .nav-in .lang-switch{flex:0 0 auto;padding:2px}
+    .nav-in .lang-switch button{min-width:32px;padding:8px 3px;font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -411,10 +475,12 @@
 <a data-i18n="navFilms" href="#films">Film</a>
 <a data-i18n="navFormats" href="#formats">Formati</a>
 <a data-i18n="navProcess" href="#processus">Processo</a>
+<a data-i18n="navPricing" href="#tarifs">Tariffe</a>
 <a data-i18n="navTrial" href="#essai">Prova gratuita</a>
 <a href="#faq">FAQ</a>
 <a data-i18n="navContact" href="#contact">Contact</a>
 </div>
+<a class="nav-mobile-pricing" data-i18n="navPricing" href="#tarifs">Tariffe</a>
 <div aria-label="Langue / Language" class="lang-switch" role="group">
 <button aria-pressed="false" data-lang="fr" type="button">FR</button><span aria-hidden="true" class="sep">·</span>
 <button aria-pressed="false" data-lang="en" type="button">EN</button><span aria-hidden="true" class="sep">·</span>
@@ -624,6 +690,28 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="tarifs-title" class="grey-bg pricing" id="tarifs">
+<div class="sec-head">
+<p class="kicker" data-i18n="prKicker">Tariffe</p>
+<h2 data-i18n-html="prTitle" id="tarifs-title">Tre formule <span class="serif-i">mensili.</span></h2>
+<p data-i18n="prSub">Film 3D cinematografici, ogni mese. Scegliete la formula adatta al vostro ritmo di produzione.</p>
+</div>
+<div class="wrap">
+<div class="pr-trial">
+<div>
+<p class="pr-trial-kicker" data-i18n="prTrialKicker">Prova gratuita · Senza impegno</p>
+<h3 data-i18n="prTrialTitle">Iniziate con un video di prova 3D gratuito.</h3>
+<p class="pr-trial-text" data-i18n="prTrialText">Da 30 a 45 secondi · un formato a scelta, verticale 9:16 o orizzontale 16:9 · a partire da 3–5 foto o da un breve brief. Consegnato entro 5 giorni lavorativi dalla vostra approvazione dello script.</p>
+</div>
+<a class="btn" data-i18n="prTrialCta" href="#configurateur">Configurate la vostra prova gratuita</a>
+</div>
+<div class="pr-grid">
+<article class="pr-card" data-pack="essentiel"><h3 class="pr-name" data-i18n="pr1Name">Pacchetto Essential</h3><div class="pr-pricing"><span class="pr-from" data-i18n="prFrom">Da</span><span class="pr-amount" data-price="950">950 € / CHF</span><span class="pr-per" data-i18n="prPer">al mese</span></div><ul class="pr-list"><li data-i18n="pr1F1">4 video 3D verticali (30–60 s)</li><li data-i18n="pr1F2">1 lingua inclusa</li><li data-i18n="pr1F3">Approvazione dei contenuti inclusa</li></ul><a class="btn ghost" data-i18n="prCta" href="#contact">Richiedete un preventivo</a></article><article class="pr-card pr-reco" data-pack="croissance"><div class="pr-badge" data-i18n="prBadge">Consigliato</div><h3 class="pr-name" data-i18n="pr2Name">Pacchetto Growth</h3><div class="pr-pricing"><span class="pr-from" data-i18n="prFrom">Da</span><span class="pr-amount" data-price="1800">1 800 € / CHF</span><span class="pr-per" data-i18n="prPer">al mese</span></div><ul class="pr-list"><li data-i18n="pr2F1">8 video 3D verticali (30–60 s), oppure 4 verticali + 2 brevi film orizzontali 16:9 (da 1 min 30 a 2 min 30)</li><li data-i18n="pr2F2">3 lingue incluse (es. FR, EN, DE)</li><li data-i18n="pr2F3">Miniature, titoli e descrizioni pronti per la pubblicazione</li></ul><a class="btn" data-i18n="prCta" href="#contact">Richiedete un preventivo</a></article><article class="pr-card" data-pack="partenaire"><h3 class="pr-name" data-i18n="pr3Name">Pacchetto Partner</h3><div class="pr-pricing"><span class="pr-from" data-i18n="prFrom">Da</span><span class="pr-amount" data-price="3200">3 200 € / CHF</span><span class="pr-per" data-i18n="prPer">al mese</span></div><ul class="pr-list"><li data-i18n="pr3F1">12 video 3D verticali (30–60 s) + 2 brevi film orizzontali 16:9 (da 2 a 3 min)</li><li data-i18n="pr3F2">3 lingue incluse</li><li data-i18n="pr3F3">Teaser per mostre e fiere</li><li data-i18n="pr3F4">Versioni per gli schermi dei vostri spazi e per i QR code</li><li data-i18n="pr3F5">Incontro mensile</li></ul><a class="btn ghost" data-i18n="prCta" href="#contact">Richiedete un preventivo</a></article>
+</div>
+<p class="pr-terms" data-i18n-html="prTerms"><b>Abbonamento mensile:</b> pagamento mensile anticipato e rinnovo automatico; disdetta scritta con 10 giorni di preavviso. Possibile anche il bonifico su fattura. Lingue aggiuntive: su preventivo.</p>
+<div class="pr-custom"><a data-i18n="prCustom" href="#contact">Avete un progetto su misura? Richiedete un preventivo.</a></div>
+</div>
+</section>
 <section class="trial" id="essai">
 <div class="trial-head">
 <p class="price" data-i18n="trialKicker">Prova gratuita · Senza impegno</p>
@@ -738,7 +826,7 @@
 </details>
 <details>
 <summary data-i18n="faq7Q">Quanto costa il passo successivo?</summary>
-<div class="a" data-i18n-html="faq7A">Dipende dal ritmo di produzione adatto al vostro calendario e si discute dopo la prova gratuita — una volta visto il risultato sul vostro tema. Scrivete a <a href="mailto:contact@studiols.ch">contact@studiols.ch</a> per parlarne direttamente.</div>
+<div class="a" data-i18n-html="faq7A">Consultate le <a href="#tarifs">tariffe delle nostre formule mensili</a>. Dipende dal ritmo di produzione adatto al vostro calendario e si discute dopo la prova gratuita — una volta visto il risultato sul vostro tema. Scrivete a <a href="mailto:contact@studiols.ch">contact@studiols.ch</a> per parlarne direttamente.</div>
 </details>
 <details>
 <summary data-i18n="faq8Q">Chi c’è dietro Studio LS?</summary>
@@ -771,7 +859,7 @@
 <ul>
 <li><a data-i18n="navFilms" href="#films">Film</a></li>
 <li><a data-i18n="navFormats" href="#formats">Formati</a></li>
-<li><a data-i18n="navProcess" href="#processus">Processo</a></li>
+<li><a data-i18n="navProcess" href="#processus">Processo</a></li><li><a data-i18n="navPricing" href="#tarifs">Tariffe</a></li>
 <li><a data-i18n="navTrial" href="#essai">Prova gratuita</a></li>
 <li><a href="#faq">FAQ</a></li>
 </ul>
@@ -814,6 +902,34 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ================= i18n FR / EN / DE / IT ================= */
 var I18N = {
 en:{
+navPricing:"Pricing",
+prKicker:"Pricing",
+prTitle:"Three <span class=\"serif-i\">monthly<\/span> plans.",
+prSub:"Cinematic 3D films, every month. Choose the plan that suits your production schedule.",
+prFrom:"From",
+prPer:"per month",
+prCta:"Request a quote",
+prTrialKicker:"Free trial · No obligation",
+prTrialTitle:"Start with a free 3D test video.",
+prTrialText:"30 to 45 seconds · one format of your choice, vertical 9:16 or horizontal 16:9 · from 3 to 5 photos or a short brief. Delivered within 5 working days after you approve the script.",
+prTrialCta:"Configure my free test",
+prTerms:"<b>Monthly subscription:<\/b> billed monthly in advance, with automatic renewal; written cancellation with 10 days’ notice. Bank transfer against invoice also accepted. Additional languages: quoted separately.",
+prCustom:"Have a custom project in mind? Request a quote.",
+prBadge:"Recommended",
+pr1Name:"Essential Pack",
+pr1F1:"4 vertical 3D videos (30 to 60 s)",
+pr1F2:"1 language included",
+pr1F3:"Content approval included",
+pr2Name:"Growth Pack",
+pr2F1:"8 vertical 3D videos (30 to 60 s), or 4 vertical + 2 horizontal 16:9 films (1 min 30 to 2 min 30)",
+pr2F2:"3 languages included (e.g. FR, EN, DE)",
+pr2F3:"Thumbnails, titles and descriptions ready to publish",
+pr3Name:"Partner Pack",
+pr3F1:"12 vertical 3D videos (30 to 60 s) + 2 horizontal 16:9 films (2 to 3 min)",
+pr3F2:"3 languages included",
+pr3F3:"Exhibition and trade fair teasers",
+pr3F4:"Versions for your on-site screens and QR codes",
+pr3F5:"Monthly review",
 navAria:"Main navigation",catAria:"Film categories",thumbsAria:"Choose a film",qrAlt:"QR code linking to the sea-bridge video",navContact:"Contact",voiceNote:"Voice-over in English.",
 skip:"Skip to content",brandRole:"· 3D explainer films",navFilms:"Films",navFormats:"Formats",navProcess:"Process",navTrial:"Free trial",navCta:"Free 3D trial",
 heroEyebrow:"Museums · Science · Engineering · Horology · B2B",
@@ -882,7 +998,7 @@ faq3Q:"What do you need from us to start?",faq3A:"A subject: one flagship piece,
 faq4Q:"Who validates historical and technical accuracy?",faq4A:"Your team. The script is validated before production, then the key images before the final render, so the film is as accurate as it is spectacular.",
 faq5Q:"In which languages are films delivered?",faq5A:"In the language of your choice, with native voice-over and subtitles. The number of languages included depends on the plan; additional languages are quoted separately.",
 faq6Q:"Which formats do we receive?",faq6A:"Vertical 9:16 of 30 to 60 seconds for social media and QR codes, and horizontal 16:9 capsules of 1 min 30 to 3 min, depending on the plan, for your on-site screens.",
-faq7Q:"What does the next step cost?",faq7A:"It depends on the production rhythm that fits your calendar, and it is discussed after the free trial — once you have seen the result on your own subject. Write to <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a> to talk it through directly.",
+faq7Q:"What does the next step cost?",faq7A:"See the <a href=\"#tarifs\">prices of our monthly plans</a>. It depends on the production rhythm that fits your calendar, and it is discussed after the free trial — once you have seen the result on your own subject. Write to <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a> to talk it through directly.",
 faq8Q:"Who is behind Studio LS?",faq8A:"A studio based in Switzerland, specialised in 3D explainer films for museums, science, engineering, horology and B2B, in Switzerland and Europe. Contact is direct: <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a>, with no form and no intermediary.",
 contactTitle:"A piece to <span class=\"serif-i\">reveal?</span>",
 contactSub:"Write directly, with no form. A short message is enough to propose a piece, a mechanism or an exhibition — and receive your free 3D trial.",
@@ -894,6 +1010,34 @@ privacyT:"Privacy",privacyD:"This site sets no tracking cookies and collects no 
 footNote:"3D explainer films — museums, science, engineering, horology, B2B"
 },
 de:{
+navPricing:"Preise",
+prKicker:"Preise",
+prTitle:"Drei <span class=\"serif-i\">Monatspakete.<\/span>",
+prSub:"Jeden Monat 3D-Filme in Kinoqualität. Wählen Sie das Paket, das zu Ihrem Produktionsrhythmus passt.",
+prFrom:"Ab",
+prPer:"pro Monat",
+prCta:"Offerte anfordern",
+prTrialKicker:"Kostenloser Test · Unverbindlich",
+prTrialTitle:"Starten Sie mit einem kostenlosen 3D-Testfilm.",
+prTrialText:"30 bis 45 Sekunden · ein Format nach Ihrer Wahl, Hochformat 9:16 oder Querformat 16:9 · auf Basis von 3 bis 5 Fotos oder einem kurzen Briefing. Lieferung innerhalb von 5 Arbeitstagen nach Freigabe des Skripts.",
+prTrialCta:"Kostenlosen Test konfigurieren",
+prTerms:"<b>Monatsabonnement:<\/b> monatliche Vorauszahlung, automatische Verlängerung; schriftlich mit 10 Tagen Frist kündbar. Auch per Überweisung auf Rechnung zahlbar. Weitere Sprachen: mit separater Offerte.",
+prCustom:"Sie planen ein individuelles Projekt? Fordern Sie eine Offerte an.",
+prBadge:"Empfohlen",
+pr1Name:"Essential-Paket",
+pr1F1:"4 vertikale 3D-Videos (30 bis 60 s)",
+pr1F2:"1 Sprache inbegriffen",
+pr1F3:"Freigabe der Inhalte inbegriffen",
+pr2Name:"Growth-Paket",
+pr2F1:"8 vertikale 3D-Videos (30 bis 60 s) oder 4 vertikale + 2 horizontale 16:9-Kurzfilme (1:30 bis 2:30 Min.)",
+pr2F2:"3 Sprachen inbegriffen (z. B. FR, EN, DE)",
+pr2F3:"Publikationsfertige Vorschaubilder, Titel und Beschreibungen",
+pr3Name:"Partner-Paket",
+pr3F1:"12 vertikale 3D-Videos (30 bis 60 s) + 2 horizontale 16:9-Kurzfilme (2 bis 3 Min.)",
+pr3F2:"3 Sprachen inbegriffen",
+pr3F3:"Teaser für Ausstellungen und Messen",
+pr3F4:"Versionen für Ihre Bildschirme vor Ort und QR-Codes",
+pr3F5:"Monatliches Gespräch",
 navAria:"Hauptnavigation",catAria:"Filmkategorien",thumbsAria:"Film auswählen",qrAlt:"QR-Code zum Video der Brücke im Meer",navContact:"Kontakt",voiceNote:"Sprecherstimme auf Englisch.",
 skip:"Zum Inhalt springen",brandRole:"· 3D-Erklärfilme",navFilms:"Filme",navFormats:"Formate",navProcess:"Ablauf",navTrial:"Kostenloser Testfilm",navCta:"Kostenloser 3D-Testfilm",
 heroEyebrow:"Museen · Wissenschaft · Technik · Uhrmacherei · B2B",
@@ -962,7 +1106,7 @@ faq3Q:"Was brauchen Sie von uns für den Start?",faq3A:"Ein Thema: ein zentrales
 faq4Q:"Wer prüft die historische und technische Genauigkeit?",faq4A:"Ihr Team. Das Skript wird vor der Produktion abgestimmt, danach die Schlüsselbilder vor dem finalen Rendering, damit der Film so genau wie spektakulär ist.",
 faq5Q:"In welchen Sprachen werden die Filme geliefert?",faq5A:"In der Sprache Ihrer Wahl, mit muttersprachlichem Voice-over und Untertiteln. Die Anzahl der enthaltenen Sprachen hängt vom Paket ab; weitere Sprachen werden auf Anfrage offeriert.",
 faq6Q:"Welche Formate erhalten wir?",faq6A:"Hochformat 9:16 von 30 bis 60 Sekunden für Social Media und QR-Codes sowie horizontale Kurzfilme 16:9 von 1:30 bis 3 Minuten, je nach Paket, für Ihre Bildschirme vor Ort.",
-faq7Q:"Was kostet der nächste Schritt?",faq7A:"Das hängt vom Produktionsrhythmus nach Ihrem Zeitplan ab und wird nach dem kostenlosen Testfilm besprochen — sobald Sie das Ergebnis an Ihrem eigenen Thema gesehen haben. Schreiben Sie an <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a>, um es direkt zu besprechen.",
+faq7Q:"Was kostet der nächste Schritt?",faq7A:"Hier finden Sie die <a href=\"#tarifs\">Preise unserer Monatspakete</a>. Das hängt vom Produktionsrhythmus nach Ihrem Zeitplan ab und wird nach dem kostenlosen Testfilm besprochen — sobald Sie das Ergebnis an Ihrem eigenen Thema gesehen haben. Schreiben Sie an <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a>, um es direkt zu besprechen.",
 faq8Q:"Wer steht hinter Studio LS?",faq8A:"Ein Studio mit Sitz in der Schweiz, spezialisiert auf 3D-Erklärfilme für Museen, Wissenschaft, Technik, Uhrmacherei und B2B, in der Schweiz und Europa. Direkter Kontakt: <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a>, ohne Formular und ohne Vermittler.",
 contactTitle:"Ein Exponat zu <span class=\"serif-i\">enthüllen?</span>",
 contactSub:"Direkt schreiben, ohne Formular. Eine kurze Nachricht genügt, um ein Exponat, einen Mechanismus oder eine Ausstellung vorzuschlagen — und Ihren kostenlosen 3D-Testfilm zu erhalten.",
@@ -974,6 +1118,34 @@ privacyT:"Datenschutz",privacyD:"Diese Website setzt keine Tracking-Cookies und 
 footNote:"3D-Erklärfilme — Museen, Wissenschaft, Technik, Uhrmacherei, B2B"
 },
 it:{
+navPricing:"Tariffe",
+prKicker:"Tariffe",
+prTitle:"Tre formule <span class=\"serif-i\">mensili.<\/span>",
+prSub:"Film 3D cinematografici, ogni mese. Scegliete la formula adatta al vostro ritmo di produzione.",
+prFrom:"Da",
+prPer:"al mese",
+prCta:"Richiedete un preventivo",
+prTrialKicker:"Prova gratuita · Senza impegno",
+prTrialTitle:"Iniziate con un video di prova 3D gratuito.",
+prTrialText:"Da 30 a 45 secondi · un formato a scelta, verticale 9:16 o orizzontale 16:9 · a partire da 3–5 foto o da un breve brief. Consegnato entro 5 giorni lavorativi dalla vostra approvazione dello script.",
+prTrialCta:"Configurate la vostra prova gratuita",
+prTerms:"<b>Abbonamento mensile:<\/b> pagamento mensile anticipato e rinnovo automatico; disdetta scritta con 10 giorni di preavviso. Possibile anche il bonifico su fattura. Lingue aggiuntive: su preventivo.",
+prCustom:"Avete un progetto su misura? Richiedete un preventivo.",
+prBadge:"Consigliato",
+pr1Name:"Pacchetto Essential",
+pr1F1:"4 video 3D verticali (30–60 s)",
+pr1F2:"1 lingua inclusa",
+pr1F3:"Approvazione dei contenuti inclusa",
+pr2Name:"Pacchetto Growth",
+pr2F1:"8 video 3D verticali (30–60 s), oppure 4 verticali + 2 brevi film orizzontali 16:9 (da 1 min 30 a 2 min 30)",
+pr2F2:"3 lingue incluse (es. FR, EN, DE)",
+pr2F3:"Miniature, titoli e descrizioni pronti per la pubblicazione",
+pr3Name:"Pacchetto Partner",
+pr3F1:"12 video 3D verticali (30–60 s) + 2 brevi film orizzontali 16:9 (da 2 a 3 min)",
+pr3F2:"3 lingue incluse",
+pr3F3:"Teaser per mostre e fiere",
+pr3F4:"Versioni per gli schermi dei vostri spazi e per i QR code",
+pr3F5:"Incontro mensile",
 navAria:"Navigazione principale",catAria:"Categorie di film",thumbsAria:"Scegliere un film",qrAlt:"QR code verso il video del ponte in mare aperto",navContact:"Contact",voiceNote:"Voce fuori campo in inglese.",
 skip:"Vai al contenuto",brandRole:"· Film esplicativi 3D",navFilms:"Film",navFormats:"Formati",navProcess:"Processo",navTrial:"Prova gratuita",navCta:"Prova 3D gratuita",
 heroEyebrow:"Musei · Scienza · Ingegneria · Orologeria · B2B",
@@ -1042,7 +1214,7 @@ faq3Q:"Cosa vi serve da noi per iniziare?",faq3A:"Un tema: un pezzo di punta, un
 faq4Q:"Chi valida l’esattezza storica e tecnica?",faq4A:"Il vostro team. Lo script viene validato prima della produzione, poi le immagini chiave prima del rendering finale, così il film è esatto quanto spettacolare.",
 faq5Q:"In quali lingue vengono consegnati i film?",faq5A:"Nella lingua di vostra scelta, con voce narrante e sottotitoli madrelingua. Il numero di lingue incluse dipende dalla formula; le lingue aggiuntive sono proposte su preventivo.",
 faq6Q:"Quali formati riceviamo?",faq6A:"Verticale 9:16 da 30 a 60 secondi per social e QR code, e brevi film orizzontali 16:9 da 1 min 30 a 3 min, secondo la formula, per i vostri schermi in sede.",
-faq7Q:"Quanto costa il passo successivo?",faq7A:"Dipende dal ritmo di produzione adatto al vostro calendario e si discute dopo la prova gratuita — una volta visto il risultato sul vostro tema. Scrivete a <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a> per parlarne direttamente.",
+faq7Q:"Quanto costa il passo successivo?",faq7A:"Consultate le <a href=\"#tarifs\">tariffe delle nostre formule mensili</a>. Dipende dal ritmo di produzione adatto al vostro calendario e si discute dopo la prova gratuita — una volta visto il risultato sul vostro tema. Scrivete a <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a> per parlarne direttamente.",
 faq8Q:"Chi c’è dietro Studio LS?",faq8A:"Uno studio con sede in Svizzera, specializzato in film esplicativi 3D per musei, scienza, ingegneria, orologeria e B2B, in Svizzera e in Europa. Contatto diretto: <a href=\"mailto:contact@studiols.ch\">contact@studiols.ch</a>, senza moduli né intermediari.",
 contactTitle:"Un oggetto da <span class=\"serif-i\">rivelare?</span>",
 contactSub:"Scrivete direttamente, senza moduli. Un breve messaggio è sufficiente per proporre un oggetto, un meccanismo o una mostra — e ricevere la vostra prova 3D gratuita.",
