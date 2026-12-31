@@ -45,4 +45,40 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://studiols.ch/cgv/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studiols.ch/cgv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiols.ch/en/cgv/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://studiols.ch/de/cgv/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiols.ch/it/cgv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiols.ch/cgv/" />
+  </url>
+  <url>
+    <loc>https://studiols.ch/en/cgv/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studiols.ch/cgv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiols.ch/en/cgv/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://studiols.ch/de/cgv/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiols.ch/it/cgv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiols.ch/cgv/" />
+  </url>
+  <url>
+    <loc>https://studiols.ch/de/cgv/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studiols.ch/cgv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiols.ch/en/cgv/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://studiols.ch/de/cgv/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiols.ch/it/cgv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiols.ch/cgv/" />
+  </url>
+  <url>
+    <loc>https://studiols.ch/it/cgv/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studiols.ch/cgv/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://studiols.ch/en/cgv/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://studiols.ch/de/cgv/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://studiols.ch/it/cgv/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studiols.ch/cgv/" />
+  </url>
 </urlset>
